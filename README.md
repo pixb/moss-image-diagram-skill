@@ -22,7 +22,8 @@ git submodule add ssh://git@192.168.1.3:2222/pix/moss-image-diagram-skill.git \
 - ComfyUI 默认 `http://192.168.1.8:8188`，已加载 MOSS-Image-SFT、Qwen3.5-9B（type `moss_image`）、Flux2-VAE。
   项目根目录 `.env` 可写 `COMFYUI_URL=http://...:8188` 覆盖；显式 `--server` 优先级最高。
 - 自带 `assets/workflows/comfyui_25step_spectrum.json`（25 步 / CFG 2.5 / er_sde / Spectrum 加速）。
-- Python 3.10+，只依赖标准库；`compile_prompt.py` 来自 OpenMOSS 官方 prompt-enhancer。
+- Python 3.10+；生图链路只依赖标准库，`compile_prompt.py` 来自 OpenMOSS 官方 prompt-enhancer。
+  `check_diagram.py` 需要 Pillow，可用 ComfyUI 的 venv python 执行。
 
 ## 用法
 
@@ -46,9 +47,13 @@ scripts/
   run_diagram.py      一条命令：编译提示词 → 生图 → 保存产物
   compile_prompt.py   官方 Layout 编译器（草稿 → 模型提示词）
   comfy_run.py        ComfyUI 提交／轮询／下载
+  config.py           ComfyUI 地址解析（--server > .env > 默认）
+  check_diagram.py    轻量门禁：尺寸／纯色背景（需 Pillow）
+  tests/              地址解析单元测试
 assets/
   workflows/          25 步 Spectrum 工作流
   layouts/            Prometheus Layout 草稿示例
+  prompts/            已验证的架构图散文提示词模板
   negatives/          official.txt / hybrid.txt
-references/           提示词规则、Layout 格式、negative 实测、案例记录
+references/           提示词规则、Layout 格式、negative 实测、案例与迭代结论
 ```

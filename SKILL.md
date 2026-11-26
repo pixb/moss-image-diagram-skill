@@ -65,7 +65,8 @@ python3 $S/run_diagram.py \
   --draft $A/layouts/prometheus_layout_draft.json \
   --outdir prometheus --name arch --seed 101 --seeds 3
 
-# 散文路线
+# 散文路线：先把已验证的模板复制到项目再改
+cp $A/prompts/prometheus_architecture.txt prometheus/prompt.txt
 python3 $S/run_diagram.py \
   --prompt prometheus/prompt.txt \
   --negative $A/negatives/hybrid.txt \
@@ -99,13 +100,26 @@ COMFYUI_URL=http://192.168.1.8:8188
 5. negative **不要放泛化的 `text`**，改放 `text gibberish, misspelled words, random letters`，否则会否掉要的标签。
 6. 尺寸边长须为 16 的倍数；本机工作流出图 1936×1088，草稿的 `width/height` 必须与之一致。
 7. 本机 25 步 / CFG 2.5 / `er_sde` + Spectrum 加速；长提示词足够，不必加到 50 步。
+8. **指代必须消歧**：不要写「右边的白卡」；写「琥珀色卡片正下方的右下白卡」，
+   并把箭头尖端落到具体边缘（如 `arrowhead touching the top edge of the orange container`）。
+9. **箭头长段不能删也不能拆**：删掉后右侧组件整块消失，拆成 `X points into Y` 短句会漏掉靠后元素。
+10. 中文标签与 `up{job="api"}` 这类代码字符串用引号原样写即可（实测 4/4 正确）；
+    **精确换行不可靠**，必须分行时改用 Layout。
 
 ## 验收
+
+先跑轻量门禁（需 Pillow，用 ComfyUI 的 python）：
+
+```bash
+python3 .agents/skills/moss-image-diagram-skill/scripts/check_diagram.py prometheus/arch_s101.png
+```
+
+再人工检查：
 
 - 图片能打开、尺寸为 1936×1088，背景单一纯色、无棋盘格。
 - 引号内文字拼写全部正确（人工看，模型偶尔把 `HTTP` 拼成 `HTTG`）。
 - 箭头方向与元素关系符合意图（人工看）。
-- 扫 3–5 个 seed 再挑：实测文字准确率高，但箭头语义只有部分 seed 正确。
+- 扫 3–4 个 seed 再挑：文字准确率高，但箭头语义只有部分 seed 正确；8 个也不保证零瑕疵。
 
 ## 参考
 
@@ -115,6 +129,7 @@ Read these references as needed:
 - Read `references/layout-format.md` for 草稿／编译格式、坐标换算、常见错误
 - Read `references/negative-prompts.md` for 三种 negative 的实测差异
 - Read `references/case-study-prometheus.md` for Prometheus 架构图的完整实验记录
+- Read `references/evaluation-and-iteration.md` for 箭头措辞、指代消歧、文字压力与跨机复现结论
 
 ## Gotchas
 
@@ -125,3 +140,5 @@ Read these references as needed:
 - 箭头方向是 Layout 的短板：`summary.caption` 里描述箭头只能改善，不能保证。
 - 默认地址是 `192.168.1.8:8188`，不是 `127.0.0.1`；旧机器若只在本地跑 ComfyUI，要显式传 `--server` 或写 `.env`。
 - `.env` 不要放进 skill 目录（工厂审计会把嵌套 `.env` 判为 high）；只读项目根的 `.env`。
+- 加 `draw exactly one connector line` / `no duplicate arrows` 约束收益很小；多余连线按人工修整处理。
+- prompt + seed 只复现构图，不复现像素；严格复现要记录服务器地址与 ComfyUI 版本。

@@ -1,0 +1,13 @@
+A finished flat-vector technical architecture infographic of the Prometheus monitoring system, 16:9 widescreen landscape, modern minimal documentation style, crisp hard edges, no gradients.
+
+One single flat solid light-grey-blue field #F4F6F8 fills the entire canvas from corner to corner, no scenery, no checkerboard, no transparency pattern. The reading order runs left to right and then top to bottom.
+
+On the left, three separate white rounded cards with thin dark-slate outlines and small teal icons: a gear card containing the exact label "EXPORTERS", a code-bracket card containing "APPS", and an arrow card containing "PUSHGATEWAY".
+
+Above the center, a slim white card with a thin dark-slate outline contains the exact label "SERVICE DISCOVERY".
+
+In the center, one large orange #E6522C rounded container holds the exact title "PROMETHEUS SERVER" in bold white at the top and three stacked pale compartments separated by thin lines. The upper compartment contains the exact label "RETRIEVAL (PULL)", the middle compartment contains "TSDB", and the lower compartment contains "HTTP SERVER + PROMQL", all in dark slate-blue sans-serif.
+
+Straight dark connector lines with clear arrowheads run from each of the three left cards into the RETRIEVAL compartment, and from SERVICE DISCOVERY downward, with the arrowhead touching the top edge of the orange container. A single arrow runs from the orange container rightward into an amber-yellow #F2B230 card containing "ALERTMANAGER"; three small amber chips below it contain the exact labels "EMAIL", "SLACK", "PAGERDUTY", each connected by a downward arrow from ALERTMANAGER. A bidirectional arrow connects the HTTP SERVER + PROMQL compartment to the lower-right white card directly below the amber card, containing "GRAFANA / API". A double-headed vertical arrow connects the orange container down to a wide thin white card containing "REMOTE STORAGE".
+
+Strict palette only: orange #E6522C, slate blue #34495E, teal #1F9D8F, amber #F2B230, white #FFFFFF, light grey-blue #F4F6F8. Even spacing, aligned grid, symmetric balanced composition, clean readable sans-serif labels spelled exactly as quoted, no gradients, no soft shadows, no 3D rendering, no perspective, no decorative background.

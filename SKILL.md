@@ -104,7 +104,7 @@ COMFYUI_URL=http://192.168.1.8:8188
    并把箭头尖端落到具体边缘（如 `arrowhead touching the top edge of the orange container`）。
 9. **箭头长段不能删也不能拆**：删掉后右侧组件整块消失，拆成 `X points into Y` 短句会漏掉靠后元素。
 10. 中文标签与 `up{job="api"}` 这类代码字符串用引号原样写即可（实测 4/4 正确）；
-    **精确换行不可靠**，必须分行时改用 Layout。
+    **要控制换行，就把真实换行放进引号里的字符串**，不要在引号外下指令（实测引号内换行 4/4 生效）。
 
 ## 验收
 
@@ -112,7 +112,12 @@ COMFYUI_URL=http://192.168.1.8:8188
 
 ```bash
 python3 .agents/skills/moss-image-diagram-skill/scripts/check_diagram.py prometheus/arch_s101.png
+python3 .agents/skills/moss-image-diagram-skill/scripts/check_diagram.py prometheus/arch_s101.png \
+  --ocr-prompt prometheus/prompt.txt
 ```
+
+`--ocr-prompt` 用 tesseract 校验引号内文字（需 `~/.local/share/tessdata` 的 `eng+chi_sim`），
+默认只 WARN；`--strict` 才把缺字算失败。渐变封面加 `--skip-background`。
 
 再人工检查：
 
@@ -142,3 +147,4 @@ Read these references as needed:
 - `.env` 不要放进 skill 目录（工厂审计会把嵌套 `.env` 判为 high）；只读项目根的 `.env`。
 - 加 `draw exactly one connector line` / `no duplicate arrows` 约束收益很小；多余连线按人工修整处理。
 - prompt + seed 只复现构图，不复现像素；严格复现要记录服务器地址与 ComfyUI 版本。
+- OCR 对小字误判较多（实测架构图 14 个标签只命中 9 个）；默认 WARN，别当硬门禁用。

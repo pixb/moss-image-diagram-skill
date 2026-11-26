@@ -23,7 +23,8 @@ git submodule add ssh://git@192.168.1.3:2222/pix/moss-image-diagram-skill.git \
   项目根目录 `.env` 可写 `COMFYUI_URL=http://...:8188` 覆盖；显式 `--server` 优先级最高。
 - 自带 `assets/workflows/comfyui_25step_spectrum.json`（25 步 / CFG 2.5 / er_sde / Spectrum 加速）。
 - Python 3.10+；生图链路只依赖标准库，`compile_prompt.py` 来自 OpenMOSS 官方 prompt-enhancer。
-  `check_diagram.py` 需要 Pillow，可用 ComfyUI 的 venv python 执行。
+  `check_diagram.py` 需要 Pillow，可用 ComfyUI 的 venv python 执行；
+  `--ocr-prompt` 另需 tesseract 与 `eng+chi_sim` 训练数据（放在 `~/.local/share/tessdata`）。
 
 ## 用法
 

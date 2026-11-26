@@ -135,6 +135,7 @@ Read these references as needed:
 - Read `references/negative-prompts.md` for 三种 negative 的实测差异
 - Read `references/case-study-prometheus.md` for Prometheus 架构图的完整实验记录
 - Read `references/evaluation-and-iteration.md` for 箭头措辞、指代消歧、文字压力与跨机复现结论
+- Read `references/diagram-types.md` for 时序图／甘特图／图卡／流程图的实测写法
 
 ## Gotchas
 

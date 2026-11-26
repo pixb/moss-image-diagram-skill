@@ -1,0 +1,13 @@
+A finished flat-vector deployment flowchart, 16:9 landscape, modern minimal documentation style, crisp hard edges.
+
+One single flat solid light-grey-blue field #F4F6F8 fills the entire canvas from corner to corner, no checkerboard, no transparency pattern.
+
+At the top, the exact title "DEPLOYMENT FLOW" in large dark slate-blue sans-serif.
+
+Below the title, a vertical chain of shapes centered in the canvas: a blue rounded rectangle at the top containing the exact label "CODE COMMIT", directly below it a teal rounded rectangle containing "BUILD", directly below it a diamond decision shape containing "PASS?", below that an amber rounded rectangle containing "DEPLOY", and at the bottom a grey rounded rectangle containing "ROLLBACK" placed to the right of the decision diamond.
+
+A single arrow with a clear arrowhead points from CODE COMMIT down into BUILD. A single arrow points from BUILD down into the PASS? diamond. From the PASS? diamond a single arrow labeled "yes" points down into DEPLOY. From the PASS? diamond a single arrow labeled "no" points right then down into ROLLBACK. Each arrowhead touches the top edge of the target shape.
+
+No other shapes, no extra arrows, no elements unrelated to the deployment flow.
+
+Strict palette only: dark slate blue #34495E, teal #1F9D8F, orange #E6522C, violet #7C3AED, green #16A34A, amber #F2B230, white #FFFFFF, light grey-blue #F4F6F8. No gradients, no soft shadows, no 3D rendering, no perspective, no decorative background, no watermark.

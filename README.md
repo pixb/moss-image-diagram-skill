@@ -54,7 +54,7 @@ scripts/
 assets/
   workflows/          25 步 Spectrum 工作流
   layouts/            Prometheus Layout 草稿示例
-  prompts/            已验证的架构图散文提示词模板
+  prompts/            已验证模板：架构图／时序图／甘特图／图卡／流程图
   negatives/          official.txt / hybrid.txt
 references/           提示词规则、Layout 格式、negative 实测、案例与迭代结论
 ```

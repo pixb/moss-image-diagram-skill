@@ -1,0 +1,13 @@
+A finished flat-vector UML sequence diagram, 16:9 landscape, modern minimal documentation style, crisp hard edges.
+
+One single flat solid light-grey-blue field #F4F6F8 fills the entire canvas from corner to corner, no checkerboard, no transparency pattern.
+
+At the top, the exact title "SYSTEM SEQUENCE" in large dark slate-blue sans-serif.
+
+Below the title, four vertical lifelines stand evenly spaced across the canvas, labeled exactly "ALICE", "API GATEWAY", "AUTH SERVICE", "DATABASE" in dark slate-blue capitals at the top of each lifeline. Each lifeline continues downward as a thin dashed vertical line ending at the bottom.
+
+Horizontal solid arrows with clear arrowheads run between the lifelines in top-to-bottom order: from ALICE to API GATEWAY carries the exact label "login request", from API GATEWAY to AUTH SERVICE carries "validate token", from AUTH SERVICE to DATABASE carries "query user", from DATABASE back to ALICE carries "200 OK". Thin vertical activation bars sit on the lifelines where each message is handled.
+
+At the bottom, four small time marks read exactly "t0", "t1", "t2", "t3" from left to right.
+
+Strict palette only: dark slate blue #34495E, teal #1F9D8F, orange #E6522C, violet #7C3AED, green #16A34A, amber #F2B230, white #FFFFFF, light grey-blue #F4F6F8. No gradients, no soft shadows, no 3D rendering, no perspective, no decorative background, no watermark.

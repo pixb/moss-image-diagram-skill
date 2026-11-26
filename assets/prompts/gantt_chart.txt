@@ -1,0 +1,13 @@
+A finished flat-vector Gantt chart, 16:9 landscape, modern minimal project-planning style, crisp hard edges.
+
+One single flat solid light-grey-blue field #F4F6F8 fills the entire canvas from corner to corner, no checkerboard, no transparency pattern.
+
+At the top, the exact title "PROJECT TIMELINE" in large dark slate-blue sans-serif.
+
+On the left, a narrow column lists four task labels exactly "DESIGN", "BACKEND", "FRONTEND", "TESTING", one per row, in dark slate-blue capitals.
+
+Across the top of the chart area, a horizontal time axis is marked exactly "JAN", "FEB", "MAR", "APR" from left to right. Thin vertical grid lines drop from each month mark to the bottom.
+
+Four horizontal bars align with the four task rows: a teal bar for DESIGN from JAN to FEB, an orange bar for BACKEND from FEB to MAR, a violet bar for FRONTEND from MAR to APR, and a green bar for TESTING from MAR to APR. Each bar carries its task name in small white text. A diamond milestone marker at the far right of the timeline carries the exact label "v1.0".
+
+Strict palette only: dark slate blue #34495E, teal #1F9D8F, orange #E6522C, violet #7C3AED, green #16A34A, amber #F2B230, white #FFFFFF, light grey-blue #F4F6F8. No gradients, no soft shadows, no 3D rendering, no perspective, no decorative background, no watermark.

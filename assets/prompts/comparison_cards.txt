@@ -1,0 +1,11 @@
+A finished flat-vector comparison card set, 16:9 landscape, modern minimal editorial style, crisp hard edges.
+
+One single flat solid light-grey-blue field #F4F6F8 fills the entire canvas from corner to corner, no checkerboard, no transparency pattern.
+
+At the top, the exact title "LINUX DISTRIBUTIONS" in large dark slate-blue sans-serif.
+
+Below the title, three equal white rounded cards sit side by side with thin slate-blue outlines. The left card has an orange accent strip and contains the exact title "UBUNTU" and below it the exact description "Beginner friendly, LTS releases". The middle card has a blue accent strip and contains the exact title "FEDORA" and below it "Cutting edge, Red Hat backed". The right card has a teal accent strip and contains the exact title "ARCH LINUX" and below it "Rolling release, minimal and fast". Each card has one simple flat icon above its title: an orange circle for UBUNTU, a blue hat shape for FEDORA, a teal angular shape for ARCH LINUX.
+
+No extra cards, no logos other than the text, no elements unrelated to Linux distributions.
+
+Strict palette only: dark slate blue #34495E, teal #1F9D8F, orange #E6522C, violet #7C3AED, green #16A34A, amber #F2B230, white #FFFFFF, light grey-blue #F4F6F8. No gradients, no soft shadows, no 3D rendering, no perspective, no decorative background, no watermark.

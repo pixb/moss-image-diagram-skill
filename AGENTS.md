@@ -39,3 +39,4 @@ python3 $S/run_diagram.py --prompt <prose.txt> --outdir <dir> --name <name> --se
 - 草稿 `abs`/`xyxy` + `width/height`（16 的倍数，本机 1936×1088），编译器输出 `abs_centralized`/`yxyx`。
 - 箭头方向不可完全依赖 Layout；需人工验收。
 - ComfyUI 直连 `CLIPTextEncode`，提示词原样传入；不要启用会改写 layout 的 prompt enhancer。
+- 地址优先级 `--server` > 项目 `.env` 的 `COMFYUI_URL` > `http://192.168.1.8:8188`；启动时打印实际来源。

@@ -33,6 +33,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from config import resolve_server
+
 SAMPLERS = ("KSampler", "KSamplerAdvanced", "SamplerCustom")
 SEED_HOLDERS = ("Seed (rgthree)", "Seed", "PrimitiveNode", "ImpactWildcardProcessor")
 
@@ -150,23 +152,29 @@ def main() -> int:
     ap.add_argument("--negative", help="負向提示詞（字串或檔案路徑）")
     ap.add_argument("--seed", type=int, default=12345)
     ap.add_argument("--seeds", type=int, help="連續跑 N 個 seed（seed 起始於 --seed）")
-    ap.add_argument("--server", default="http://127.0.0.1:8188")
+    ap.add_argument("--server", help="ComfyUI 地址；提供時優先於 .env")
+    ap.add_argument("--env-file", help="明确指定 .env 路径")
     ap.add_argument("--outdir", default=".")
     ap.add_argument("--name", default="moss")
     ap.add_argument("--timeout", type=int, default=600, help="單張等待上限（秒）")
     ap.add_argument("--dry-run", action="store_true", help="只印出會改哪些節點，不送出")
     args = ap.parse_args()
 
+    try:
+        server, source = resolve_server(args.server, args.env_file)
+    except ValueError as e:
+        raise SystemExit(f"ERROR ComfyUI 地址設定錯誤：{e}")
+    print(f"[comfy] server={server} (from {source})")
+
     pos = load_text(args.positive) if args.positive else None
     neg = load_text(args.negative) if args.negative else None
 
-    # 先確認伺服器活著，避免跑到一半才發現連不上
     try:
-        with urllib.request.urlopen(f"{args.server}/system_stats", timeout=10) as r:
+        with urllib.request.urlopen(f"{server}/system_stats", timeout=10) as r:
             stats = json.load(r)
         print(f"ComfyUI {stats['system'].get('comfyui_version','?')} 就緒")
     except Exception as e:                                    # noqa: BLE001
-        raise SystemExit(f"ERROR 連不上 {args.server}：{e}（ComfyUI 沒開？）")
+        raise SystemExit(f"ERROR 連不上 {server}：{e}（ComfyUI 沒開？）")
 
     if args.dry_run:
         with open(args.workflow, encoding="utf-8") as f:
@@ -181,7 +189,7 @@ def main() -> int:
     for i in range(n):
         seed = args.seed + i
         print(f"[comfy] run {i+1}/{n}  seed={seed}")
-        run_one(args.server, args.workflow, pos, neg, seed, args.outdir,
+        run_one(server, args.workflow, pos, neg, seed, args.outdir,
                 f"{args.name}_s{seed}", args.timeout)
     return 0
 

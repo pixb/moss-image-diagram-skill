@@ -55,7 +55,8 @@
  ],
  "permissions_systems": [
   "读写本地输出目录",
-  "访问本机 ComfyUI（127.0.0.1:8188）",
+  "读取项目根目录 .env 中的 COMFYUI_URL（不读取其他键、不执行文件）",
+  "访问 ComfyUI（默认 http://192.168.1.8:8188，可由 .env 或 --server 覆盖）",
   "不调用外部生图 API"
  ],
  "typical_completion_time": "2-5 分钟（含 3 张生图）",
@@ -81,7 +82,7 @@
   "permissions": ["在指定输出目录写入新图与提示词", "向本机 ComfyUI 提交任务"],
   "mutation_boundary": "read-only",
   "approval_required": [],
-  "note": "只新增产物；同名文件不自动覆盖，需人工确认"
+  "note": "只新增产物；同名文件不自动覆盖；只读取项目 .env 的 COMFYUI_URL，不读取或回传其他环境变量"
  },
  "software_mutation": {
   "applies": false,
@@ -89,7 +90,33 @@
  },
  "data_interfaces": {
   "applies": true,
-  "note": "JSON Layout 是模型输入契约：草稿 abs/xyxy + width/height，编译后 abs_centralized/yxyx；见 references/layout-format.md"
+  "interface_types": ["structured-file"],
+  "authoritative_sources": [
+   "OpenMOSS/MOSS-Image Layout schema (USERGUIDE.md + prompt-enhancer/references/layout.md)",
+   "项目根目录 .env 中的 COMFYUI_URL"
+  ],
+  "entities": ["Layout 草稿", "编译后的 Layout 提示词", "ComfyUI 服务地址配置"],
+  "identifiers": ["Layout 草稿.items[].label", ".env 键 COMFYUI_URL"],
+  "relationships": [
+   "items[].bbox 以绝对像素定位元素，编译后转成以画布中心为原点的 yxyx",
+   "COMFYUI_URL 决定 comfy_run.py 提交任务的目标服务"
+  ],
+  "field_semantics": [
+   "草稿 bbox 为 [x_min,y_min,x_max,y_max]，左上原点；编译后为 [y_min,x_min,y_max,x_max]，画布中心原点",
+   "width/height 必须是 16 的倍数且等于出图尺寸",
+   "COMFYUI_URL 必须是 http(s)://host[:port]，不含路径、查询或凭据"
+  ],
+  "invariants": [
+   "草稿与编译结果不能混用坐标空间",
+   "--server 显式参数始终覆盖 .env 与默认值",
+   ".env 缺 COMFYUI_URL 时回退默认地址"
+  ],
+  "freshness_and_pagination": ["本地文件，无分页；每次运行重新读取"],
+  "nullability": ["COMFYUI_URL 可缺省；缺省时用默认地址"],
+  "readiness_checks": [
+   "python3 scripts/tests/test_config.py 全部通过",
+   "curl http://192.168.1.8:8188/system_stats 有回应（或 .env 指向的地址）"
+  ]
  },
  "semantic_recon": {
   "applies": false,

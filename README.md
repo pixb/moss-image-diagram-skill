@@ -19,7 +19,8 @@ git submodule add ssh://git@192.168.1.3:2222/pix/moss-image-diagram-skill.git \
 
 ## 依赖
 
-- 本机 ComfyUI 运行在 `http://127.0.0.1:8188`，已加载 MOSS-Image-SFT、Qwen3.5-9B（type `moss_image`）、Flux2-VAE。
+- ComfyUI 默认 `http://192.168.1.8:8188`，已加载 MOSS-Image-SFT、Qwen3.5-9B（type `moss_image`）、Flux2-VAE。
+  项目根目录 `.env` 可写 `COMFYUI_URL=http://...:8188` 覆盖；显式 `--server` 优先级最高。
 - 自带 `assets/workflows/comfyui_25step_spectrum.json`（25 步 / CFG 2.5 / er_sde / Spectrum 加速）。
 - Python 3.10+，只依赖标准库；`compile_prompt.py` 来自 OpenMOSS 官方 prompt-enhancer。
 

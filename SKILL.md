@@ -1,6 +1,30 @@
 ---
 name: moss-image-diagram-skill
 description: 用 MOSS-Image 生成文字准确、版面可控的技术图／架构图／信息图／海报；支持英文散文提示词与 JSON Layout（abs/xyxy 草稿编译为 abs_centralized/yxyx），本机 ComfyUI 出图并保存图片＋提示词＋可编辑草稿。Triggers: 架构图, 技术图, 信息图, 流程图, 海报, MOSS-Image 提示词, layout 提示词, 文字渲染, diagram, infographic, architecture diagram.
+license: MIT
+author: pix
+activation: /moss-image-diagram-skill
+metadata:
+  author: pix
+  version: 0.2.0
+  created: 2026-11-27
+  last_reviewed: 2026-11-27
+  review_interval_days: 90
+  dependencies:
+    - url: http://192.168.1.8:8188
+      description: 本机 ComfyUI 服务；可由项目 .env 的 COMFYUI_URL 覆盖
+  schema_expectations:
+    - url: http://192.168.1.8:8188
+      description: ComfyUI API /prompt, /history/{id}, /view, /system_stats
+  permissions:
+    network:
+      - 192.168.1.8:8188
+provenance:
+  maintainer: pix
+  version: 0.2.0
+  created: 2026-11-27
+  source_references:
+    - https://github.com/OpenMOSS/MOSS-Image
 ---
 
 # /moss-image-diagram-skill
@@ -51,6 +75,21 @@ python3 $S/run_diagram.py \
 产出：`<name>_s<seed>.png`、`<name>_prompt.txt`、`<name>_negative.txt`；
 Layout 路线额外产出 `<name>_draft.json`。`--dry-run` 只检查节点映射与提示词，不送任务。
 
+## ComfyUI 地址配置
+
+优先级：`--server` 显式参数 > 项目 `.env` 的 `COMFYUI_URL` > 默认 `http://192.168.1.8:8188`。
+
+```dotenv
+# 项目根目录 .env
+COMFYUI_URL=http://192.168.1.8:8188
+```
+
+- `.env` 查找：先 `--env-file`，再从当前目录向上找到第一个 `.env`（遇 `.git` 停止），
+  最后才是 skill 所属项目根。`.env` 存在但没写 `COMFYUI_URL` 时走默认。
+- 只读取 `COMFYUI_URL` 这一个键，支持 `export `、引号与行尾注释；不执行文件、不展开变量。
+- 地址非法（不是 `http(s)://host[:port]`）会直接报错，不静默回退。
+- 启动时打印 `[comfy] server=... (from cli|env:...|default)`，据此确认实际地址。
+
 ## 提示词规则
 
 1. **描述成品图长什么样**，不要写「请帮我做一张…」；英文散文最稳。
@@ -70,12 +109,12 @@ Layout 路线额外产出 `<name>_draft.json`。`--dry-run` 只检查节点映�
 
 ## 参考
 
-运行前按需读：
+Read these references as needed:
 
-- `references/prompt-best-practices.md` — 官方规则与消融数据
-- `references/layout-format.md` — 草稿／编译格式、坐标换算、常见错误
-- `references/negative-prompts.md` — 三种 negative 的实测差异
-- `references/case-study-prometheus.md` — Prometheus 架构图的完整实验记录
+- Read `references/prompt-best-practices.md` for 官方规则与消融数据
+- Read `references/layout-format.md` for 草稿／编译格式、坐标换算、常见错误
+- Read `references/negative-prompts.md` for 三种 negative 的实测差异
+- Read `references/case-study-prometheus.md` for Prometheus 架构图的完整实验记录
 
 ## Gotchas
 
@@ -84,3 +123,5 @@ Layout 路线额外产出 `<name>_draft.json`。`--dry-run` 只检查节点映�
 - 官方编译器输出单行 JSON；重新格式化后再贴回可能破坏解析。
 - ComfyUI 模板的 `enable_prompt_enhancer` 会改写提示词并丢掉 layout；本机直连 `CLIPTextEncode`，无此问题。
 - 箭头方向是 Layout 的短板：`summary.caption` 里描述箭头只能改善，不能保证。
+- 默认地址是 `192.168.1.8:8188`，不是 `127.0.0.1`；旧机器若只在本地跑 ComfyUI，要显式传 `--server` 或写 `.env`。
+- `.env` 不要放进 skill 目录（工厂审计会把嵌套 `.env` 判为 high）；只读项目根的 `.env`。

@@ -26,7 +26,8 @@ def main() -> int:
     parser.add_argument("--seeds", type=int, default=1)
     parser.add_argument("--outdir", default=".")
     parser.add_argument("--name", default="diagram")
-    parser.add_argument("--server", default="http://127.0.0.1:8188")
+    parser.add_argument("--server", help="ComfyUI 地址；提供時優先於 .env")
+    parser.add_argument("--env-file", help="明确指定 .env 路径")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -59,9 +60,12 @@ def main() -> int:
         "--seeds", str(args.seeds),
         "--outdir", str(outdir),
         "--name", args.name,
-        "--server", args.server,
         "--timeout", str(args.timeout),
     ]
+    if args.server:
+        command += ["--server", args.server]
+    if args.env_file:
+        command += ["--env-file", args.env_file]
     if args.dry_run:
         command.append("--dry-run")
     return subprocess.run(command, check=False).returncode

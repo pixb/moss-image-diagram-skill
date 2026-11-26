@@ -1,0 +1,318 @@
+{
+  "width": 1936,
+  "height": 1088,
+  "bbox_coord_space": "abs",
+  "bbox_format": "xyxy",
+  "summary": {
+    "meta": [
+      "technical infographic",
+      "flat vector diagram"
+    ],
+    "canvas": "single",
+    "palette": [
+      "#F4F6F8",
+      "#FFFFFF",
+      "#E6522C",
+      "#34495E",
+      "#1F9D8F",
+      "#F2B230"
+    ],
+    "caption": "A clean flat-vector technical architecture infographic of the Prometheus monitoring system on a single solid light-grey-blue background #F4F6F8, crisp hard edges, thin slate-blue outlines, no gradients, no drop shadows, no 3D rendering, evenly spaced aligned grid, symmetric balanced composition, all labels in clean dark sans-serif lettering. Thin dark connector lines with clear arrowheads: from the three left cards into the RETRIEVAL compartment, from SERVICE DISCOVERY downward into RETRIEVAL, from the server rightward into ALERTMANAGER, from ALERTMANAGER downward into the three small chips, a bidirectional arrow between the server and GRAFANA / API, and a double-headed arrow downward to REMOTE STORAGE."
+  },
+  "items": [
+    {
+      "label": "object",
+      "caption": "A slim white rounded rectangular card with a thin dark outline holding the service-discovery label.",
+      "bbox": [
+        660,
+        40,
+        1276,
+        180
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Medium dark slate-blue uppercase sans-serif label, centered in its white card.",
+      "text": "SERVICE DISCOVERY",
+      "bbox": [
+        690,
+        70,
+        1246,
+        150
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A white rounded card with a teal gear icon and a thin dark outline.",
+      "bbox": [
+        60,
+        300,
+        470,
+        420
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Dark slate-blue uppercase sans-serif label inside the gear card.",
+      "text": "EXPORTERS",
+      "bbox": [
+        190,
+        325,
+        450,
+        395
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A white rounded card with a teal code-bracket icon and a thin dark outline.",
+      "bbox": [
+        60,
+        480,
+        470,
+        600
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Dark slate-blue uppercase sans-serif label inside the code card.",
+      "text": "APPS",
+      "bbox": [
+        190,
+        505,
+        450,
+        575
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A white rounded card with a teal right-pointing arrow icon and a thin dark outline.",
+      "bbox": [
+        60,
+        660,
+        470,
+        780
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Dark slate-blue uppercase sans-serif label inside the arrow card.",
+      "text": "PUSHGATEWAY",
+      "bbox": [
+        170,
+        685,
+        455,
+        755
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "One large dominant orange #E6522C rounded rectangle with a dark outline, enclosing three pale compartments stacked vertically.",
+      "bbox": [
+        640,
+        220,
+        1300,
+        790
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Large bold white uppercase sans-serif title centered at the top of the orange container.",
+      "text": "PROMETHEUS SERVER",
+      "bbox": [
+        670,
+        232,
+        1270,
+        300
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "The upper pale compartment inside the orange server container.",
+      "bbox": [
+        670,
+        305,
+        1270,
+        445
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Medium dark slate-blue uppercase sans-serif label centered in the upper compartment.",
+      "text": "RETRIEVAL (PULL)",
+      "bbox": [
+        820,
+        335,
+        1200,
+        415
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "The middle pale compartment inside the orange server container.",
+      "bbox": [
+        670,
+        460,
+        1270,
+        600
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Medium dark slate-blue uppercase sans-serif label centered in the middle compartment.",
+      "text": "TSDB",
+      "bbox": [
+        850,
+        490,
+        1090,
+        570
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "The lower pale compartment inside the orange server container.",
+      "bbox": [
+        670,
+        615,
+        1270,
+        755
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Medium dark slate-blue uppercase sans-serif label centered in the lower compartment.",
+      "text": "HTTP SERVER + PROMQL",
+      "bbox": [
+        730,
+        645,
+        1210,
+        725
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "An amber-yellow #F2B230 rounded card with a thin dark outline.",
+      "bbox": [
+        1380,
+        340,
+        1900,
+        480
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Dark slate-blue uppercase sans-serif label centered in the amber card.",
+      "text": "ALERTMANAGER",
+      "bbox": [
+        1440,
+        370,
+        1840,
+        450
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A small amber-yellow chip with a thin dark outline.",
+      "bbox": [
+        1390,
+        510,
+        1550,
+        590
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small dark slate-blue uppercase sans-serif label in the chip.",
+      "text": "EMAIL",
+      "bbox": [
+        1410,
+        530,
+        1530,
+        570
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A small amber-yellow chip with a thin dark outline.",
+      "bbox": [
+        1570,
+        510,
+        1730,
+        590
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small dark slate-blue uppercase sans-serif label in the chip.",
+      "text": "SLACK",
+      "bbox": [
+        1590,
+        530,
+        1710,
+        570
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A small amber-yellow chip with a thin dark outline.",
+      "bbox": [
+        1750,
+        510,
+        1900,
+        590
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small dark slate-blue uppercase sans-serif label in the chip.",
+      "text": "PAGERDUTY",
+      "bbox": [
+        1760,
+        530,
+        1890,
+        570
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A white rounded rectangular card with a thin dark outline.",
+      "bbox": [
+        1380,
+        640,
+        1900,
+        770
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Dark slate-blue uppercase sans-serif label centered in the white card.",
+      "text": "GRAFANA / API",
+      "bbox": [
+        1440,
+        670,
+        1840,
+        740
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A wide thin white rounded card with a thin dark outline.",
+      "bbox": [
+        660,
+        860,
+        1280,
+        980
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Dark slate-blue uppercase sans-serif label centered in the wide card.",
+      "text": "REMOTE STORAGE",
+      "bbox": [
+        790,
+        890,
+        1150,
+        950
+      ]
+    }
+  ]
+}

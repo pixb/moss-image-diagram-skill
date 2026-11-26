@@ -1,0 +1,53 @@
+# moss-image-diagram-skill
+
+用 MOSS-Image 生成带准确文字的技术图／架构图／信息图，保存 PNG＋提示词＋可编辑 Layout 草稿。
+与 `moss-image-asset-skill` 分工：那个做像素素材后处理，这个做成品图生成。
+
+## 安装
+
+```bash
+git clone ssh://git@192.168.1.3:2222/pix/moss-image-diagram-skill.git \
+  .agents/skills/moss-image-diagram-skill
+```
+
+或作为既有项目的 submodule：
+
+```bash
+git submodule add ssh://git@192.168.1.3:2222/pix/moss-image-diagram-skill.git \
+  .agents/skills/moss-image-diagram-skill
+```
+
+## 依赖
+
+- 本机 ComfyUI 运行在 `http://127.0.0.1:8188`，已加载 MOSS-Image-SFT、Qwen3.5-9B（type `moss_image`）、Flux2-VAE。
+- 自带 `assets/workflows/comfyui_25step_spectrum.json`（25 步 / CFG 2.5 / er_sde / Spectrum 加速）。
+- Python 3.10+，只依赖标准库；`compile_prompt.py` 来自 OpenMOSS 官方 prompt-enhancer。
+
+## 用法
+
+详见 `SKILL.md`。最常用：
+
+```bash
+S=.agents/skills/moss-image-diagram-skill/scripts
+A=.agents/skills/moss-image-diagram-skill/assets
+
+python3 $S/run_diagram.py --draft $A/layouts/prometheus_layout_draft.json \
+  --outdir out --name arch --seed 101 --seeds 3
+
+python3 $S/run_diagram.py --prompt out/prose.txt \
+  --outdir out --name arch_prose --seed 201 --seeds 3
+```
+
+## 目录
+
+```
+scripts/
+  run_diagram.py      一条命令：编译提示词 → 生图 → 保存产物
+  compile_prompt.py   官方 Layout 编译器（草稿 → 模型提示词）
+  comfy_run.py        ComfyUI 提交／轮询／下载
+assets/
+  workflows/          25 步 Spectrum 工作流
+  layouts/            Prometheus Layout 草稿示例
+  negatives/          official.txt / hybrid.txt
+references/           提示词规则、Layout 格式、negative 实测、案例记录
+```

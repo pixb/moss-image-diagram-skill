@@ -52,7 +52,7 @@ scripts/
   check_diagram.py    轻量门禁：尺寸／纯色背景（需 Pillow）
   tests/              地址解析单元测试
 assets/
-  workflows/          25 步 Spectrum 工作流
+  workflows/          25 步 Spectrum 工作流（横版 + 2:3 竖版）
   layouts/            Prometheus Layout 草稿示例
   prompts/            已验证模板：架构图／时序图／甘特图／图卡／流程图
   negatives/          official.txt / hybrid.txt

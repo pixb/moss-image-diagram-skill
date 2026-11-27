@@ -1,0 +1,22 @@
+A finished vertical poster card in portrait 2:3 aspect ratio, modern Chinese editorial social-media style, flat vector design with crisp hard edges.
+
+Background is one single flat solid light grey field #EDEDED covering the entire canvas from corner to corner, no gradient, no scenery, no checkerboard, no transparency pattern.
+
+Near the top, a large bold Chinese headline "什么是产品架构？" in a heavy blue-grey sans-serif, slightly angled, occupying the upper quarter of the poster.
+
+In the middle, one large off-white rectangular text panel with a very thin blue-grey outline and a subtle flat drop shadow offset to the lower right. The panel contains the following Chinese paragraph, written exactly as quoted in black sans-serif, left aligned, with generous line spacing:
+"产品架构是产品经理用来表达自
+己产品设计机制的图，它将产品功能
+落地为信息化、模块化、层次清晰的
+可视化架构，并通过不同分层的交互
+关系、功能模块的组合、数据和信息
+的流转，来传递产品的业务流程、商
+业模式和设计思路，它是设计复杂产
+品时不可或缺的文档之一。建议在复
+杂项目开始前画产品架构，这样可以
+避免频繁改需求、推翻之前的计划重
+新规划等低效工作的情况。"
+
+At the bottom right corner of the panel, outside the text area, a single small black-and-white pixel-art pointing hand cursor icon, drawn as blocky square pixels, pointing up-left toward the panel.
+
+No other icons, no decorative elements, no watermark.

@@ -41,6 +41,12 @@ text_stress 4 张、cross_machine 1 张）。结论按对提示词的影响排�
 修正后的原则：**可见文字用引号原样写即可；要控制换行，就把真实换行放进引号里的字符串，
 而不是在引号外下指令。只有需要精确像素级定位时才用 Layout。**
 
+**长中文的强化验证**：174 字中文段落不拆行时 3/3 全部渲染成乱码；
+在引号内按目标版面插入 11 个真实换行（每行 12–18 字）后 2/2 逐字正确。
+所以「引号内真实换行」不只是排版技巧，而是长中文渲染的**必要条件**（见
+`prometheus/tests/replication/portrait/REPORT.md`）。竖版画布把 ResolutionSelector 改成
+`2:3 (Portrait Photo)` 即可，模板见 `assets/prompts/chinese_poster.txt`。
+
 ## 5. 跨机复现
 
 同一 prompt + seed 在 192.168.1.8（ComfyUI 0.43.1）与 192.168.1.21（0.46.0）出图：

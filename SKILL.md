@@ -104,7 +104,8 @@ COMFYUI_URL=http://192.168.1.8:8188
    并把箭头尖端落到具体边缘（如 `arrowhead touching the top edge of the orange container`）。
 9. **箭头长段不能删也不能拆**：删掉后右侧组件整块消失，拆成 `X points into Y` 短句会漏掉靠后元素。
 10. 中文标签与 `up{job="api"}` 这类代码字符串用引号原样写即可（实测 4/4 正确）；
-    **要控制换行，就把真实换行放进引号里的字符串**，不要在引号外下指令（实测引号内换行 4/4 生效）。
+    **长中文段落（>100 字）必须在引号内插真实换行**（每行 12–18 字），否则会渲染成乱码
+    （174 字不拆行 3/3 乱码，拆行后 2/2 正确）。竖版图卡用 `assets/workflows/comfyui_25step_spectrum_portrait.json`。
 
 ## 验收
 

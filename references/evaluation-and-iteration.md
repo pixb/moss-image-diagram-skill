@@ -47,6 +47,11 @@ text_stress 4 张、cross_machine 1 张）。结论按对提示词的影响排�
 `prometheus/tests/replication/portrait/REPORT.md`）。竖版画布把 ResolutionSelector 改成
 `2:3 (Portrait Photo)` 即可，模板见 `assets/prompts/chinese_poster.txt`。
 
+**画布比例与字体也可控**：换成 `3:4 (Portrait Standard)`（1088×1456）更接近常见小红书图卡；
+正文写 `in a traditional Chinese serif Songti typeface` 能稳定出宋体（只写 `serif` 不够稳），
+同时要写 `the panel is tall and fills most of the poster`。模板见
+`assets/prompts/chinese_poster_serif.txt` 与 `assets/workflows/comfyui_25step_spectrum_portrait34.json`。
+
 ## 5. 跨机复现
 
 同一 prompt + seed 在 192.168.1.8（ComfyUI 0.43.1）与 192.168.1.21（0.46.0）出图：

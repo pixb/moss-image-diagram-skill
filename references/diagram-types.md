@@ -12,6 +12,7 @@
 | 甘特图 | `gantt_chart.txt` | 3/3 | 时间轴刻度 + 任务列 + `bar from MONTH to MONTH` |
 | 比较图卡 | `comparison_cards.txt` | 3/3 | 等宽卡片 + accent strip + 图标 + 标题 + 描述 |
 | 流程图 | `flowchart.txt` | 3/3 | 形状种类 + `yes`/`no` 分支箭头落点 |
+| 分层架构图 | `layered_architecture.txt` | 3/3 | `five horizontal bands + colored label box on the far left`，每个盒子逐条点名；2MP 画布 |
 
 ## 通用骨架
 

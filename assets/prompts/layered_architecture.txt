@@ -1,0 +1,19 @@
+A finished flat-vector layered system architecture diagram in portrait 3:4 aspect ratio, modern Chinese technical documentation style, crisp hard edges, no gradients.
+
+Background is one single flat solid white field #FFFFFF covering the entire canvas, no checkerboard, no scenery, no watermark.
+
+The diagram is organized as five horizontal bands stacked from top to bottom, each with a colored label box on the far left and content boxes to its right.
+
+Band 1 label "客户端" in a light blue box. To its right, four white rounded rectangles with thin dark outlines each contain exactly "前端浏览器", "服务器", "小程序", "桌面 APP".
+
+Band 2 label "服务端" in a light yellow box. To its right, a light yellow band contains the exact text "Serverless 部署 / Docker 部署" and one rounded rectangle labeled "Tomcat 应用服务器".
+
+Band 3 label "应用层" in a light orange box. To its right, four rounded rectangles contain exactly "AI 恋爱大师", "AI 超级智能体", "其他应用 1", "其他应用 2".
+
+Band 4 is a large light green area; on the far left its label reads "Spring AI 服务". Inside, the top row has three groups: a left rounded group titled "Advisors 前置拦截器" containing "安全守卫" and "ReReading", a center group titled "ChatModel ChatClient" above a group titled "AI 大模型" containing "通义", "DeepSeek", "豆包", and a right group titled "Advisors 后置拦截器" containing "会话记忆" and "日志". A single arrow points down from ChatModel ChatClient into AI 大模型. Below, four rounded groups sit side by side titled exactly "RAG", "Tools", "MCP", "Memory". RAG contains "ETL", "检索增强" and "VectorStore 向量存储" with small arrows labeled "写入" and "检索". Tools contains "文件处理", "资源下载", "PDF 生成", "联网搜索", "网页抓取", "终端操作". MCP contains "MCP 客户端" above "MCP 服务端" with a downward arrow. Memory contains "内存存储 ChatMemory" and "文件存储 ChatMemory". Four arrows point down from AI 大模型 into RAG, Tools, MCP, Memory.
+
+Band 5 label "外部依赖" in a light grey box. To its right, seven icons in a row with captions: a database cylinder labeled "向量数据库", a cloud labeled "互联网", a monitor labeled "终端", a cube labeled "API 服务", a chip labeled "内存", a document labeled "文件", a database cylinder labeled "数据库".
+
+Arrows between bands are labeled exactly "对话请求" between band 1 and 2, and "调用" between band 4 and 5. Strict palette: white boxes with dark slate outlines, light blue, light yellow, light orange, light green, light grey bands. No decorative background, no 3D rendering, no watermark.
+
+All Chinese and English labels must be written exactly as quoted.

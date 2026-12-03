@@ -1,6 +1,7 @@
 ---
 name: moss-image-diagram-skill
-description: 用 MOSS-Image 生成文字准确、版面可控的技术图／架构图／信息图／海报；支持英文散文提示词与 JSON Layout（abs/xyxy 草稿编译为 abs_centralized/yxyx），本机 ComfyUI 出图并保存图片＋提示词＋可编辑草稿。Triggers: 架构图, 技术图, 信息图, 流程图, 海报, MOSS-Image 提示词, layout 提示词, 文字渲染, diagram, infographic, architecture diagram.
+description: >-
+  用 MOSS-Image 生成文字准确、版面可控的技术图／架构图／信息图／海报；支持英文散文提示词与 JSON Layout（abs/xyxy 草稿编译为 abs_centralized/yxyx），本机 ComfyUI 出图并保存图片＋提示词＋可编辑草稿。Triggers: 架构图, 技术图, 信息图, 流程图, 海报, MOSS-Image 提示词, layout 提示词, 文字渲染, diagram, infographic, architecture diagram.
 license: MIT
 author: pix
 activation: /moss-image-diagram-skill

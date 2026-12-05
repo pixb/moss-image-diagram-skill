@@ -136,4 +136,4 @@ Read these references as needed:
 - prompt + seed 只复现构图，不复现像素；严格复现要记录服务器地址与 ComfyUI 版本。
 - OCR 对小字误判较多，默认 WARN，别当硬门禁用。
 - 浅色背景会被背景检查误判，用 `--skip-background`；导出封面用 `magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg`。
-- **散文路线**的密度上限：单张 ≤6 个面板较稳；7+ 面板（实测三栏+表格）会漏轴刻度、丢数据点、堆叠比例画错——**这只针对散文提示词**。**JSON Layout 不受此限**：实测 30 项规格表、85 项（3 张表 + KPI + 行图标 + 环图）都 3/3 数据全对。Layout 的真实约束是画布边长 16 的倍数、bbox 不越界、文字能放进框、生成更慢；**没有固定项数上限**。密集仪表盘文案模板见 `pix-bbs-tech-article-skill/assets/prompts/dense_dashboard.txt`。
+- **散文路线**的经验值：单张约 ≤6 个面板较稳（这不是建模限制）；7+ 面板（实测三栏+表格）会漏轴刻度、丢数据点、堆叠比例画错——**这只针对散文提示词**。**JSON Layout 不受此限**：实测 30 项规格表、85 项（3 张表 + KPI + 行图标 + 环图）都 3/3 数据全对。Layout 的真实约束是画布边长 16 的倍数、bbox 不越界、文字能放进框、生成更慢；**没有固定项数上限**。密集仪表盘文案模板见 `pix-bbs-tech-article-skill/assets/prompts/dense_dashboard.txt`。

@@ -1,0 +1,934 @@
+{
+ "width": 1936,
+ "height": 1088,
+ "bbox_coord_space": "abs",
+ "bbox_format": "xyxy",
+ "summary": {
+  "meta": [
+   "technical dashboard",
+   "flat vector infographic"
+  ],
+  "canvas": "multi_panel",
+  "palette": [
+   "#FBF1C7",
+   "#F2E5BC",
+   "#D5C4A1",
+   "#282828",
+   "#427B58",
+   "#B57614"
+  ],
+  "caption": "A dense flat-vector technical dashboard on a single solid cream background #FBF1C7, crisp hard edges, no gradients, no 3D. A thin forest-green bar at the far left. Top title and subtitle with a four-tile KPI strip on the right. Left a DEPLOYMENT table, middle an A/B vs SWIFT table, right an ENGINE FACTS table, each with a forest-green header bar, light green zebra rows, small green icons on the left table, and right-aligned monospace values. A forest-green cache donut with 70.7% at the lower right. Thin muted-tan outlines, clean sans-serif and monospace text."
+ },
+ "items": [
+  {
+   "label": "text",
+   "caption": "Large dark charcoal sans-serif title.",
+   "text": "Qwen4-35B-A3B - deployment & A/B",
+   "bbox": [
+    40,
+    24,
+    1250,
+    96
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark sage monospace subtitle.",
+   "text": "Strata 0.2.27 - GTX 1070 8GB - medians of 3 runs",
+   "bbox": [
+    40,
+    104,
+    1250,
+    150
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector chip icon, forest green.",
+   "bbox": [
+    1268,
+    40,
+    1308,
+    80
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Small dark sans-serif label on line 1, bold value on line 2.",
+   "text": "DECODE\n38.2 tok/s",
+   "bbox": [
+    1314,
+    30,
+    1420,
+    120
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector bolt icon, forest green.",
+   "bbox": [
+    1426,
+    40,
+    1466,
+    80
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Small dark sans-serif label on line 1, bold value on line 2.",
+   "text": "PROMPT\n519.2 tok/s",
+   "bbox": [
+    1472,
+    30,
+    1578,
+    120
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector clock icon, forest green.",
+   "bbox": [
+    1584,
+    40,
+    1624,
+    80
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Small dark sans-serif label on line 1, bold value on line 2.",
+   "text": "TTFT\n0.71 s",
+   "bbox": [
+    1630,
+    30,
+    1736,
+    120
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector target icon, forest green.",
+   "bbox": [
+    1742,
+    40,
+    1782,
+    80
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Small dark sans-serif label on line 1, bold value on line 2.",
+   "text": "CACHE\n70.7%",
+   "bbox": [
+    1788,
+    30,
+    1894,
+    120
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A solid forest-green rounded panel title bar.",
+   "bbox": [
+    40,
+    180,
+    700,
+    234
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold uppercase sans-serif on the green bar.",
+   "text": "DEPLOYMENT",
+   "bbox": [
+    60,
+    188,
+    680,
+    226
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A forest-green header bar under the panel title.",
+   "bbox": [
+    40,
+    242,
+    700,
+    292
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell.",
+   "text": "SETTING",
+   "bbox": [
+    60,
+    248,
+    400,
+    286
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell, right-aligned.",
+   "text": "VALUE",
+   "bbox": [
+    420,
+    248,
+    680,
+    286
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted rounded row band.",
+   "bbox": [
+    40,
+    296,
+    700,
+    404
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector cube icon in forest green.",
+   "bbox": [
+    60,
+    328,
+    112,
+    382
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "Model",
+   "bbox": [
+    132,
+    322,
+    410,
+    386
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace row value, right-aligned.",
+   "text": "Qwen4-35B-A3B",
+   "bbox": [
+    420,
+    322,
+    685,
+    386
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector layers icon in forest green.",
+   "bbox": [
+    60,
+    446,
+    112,
+    500
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "Quant",
+   "bbox": [
+    132,
+    440,
+    410,
+    504
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace row value, right-aligned.",
+   "text": "UD-Q4_K_XL",
+   "bbox": [
+    420,
+    440,
+    685,
+    504
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted rounded row band.",
+   "bbox": [
+    40,
+    532,
+    700,
+    640
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector window icon in forest green.",
+   "bbox": [
+    60,
+    564,
+    112,
+    618
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "Context",
+   "bbox": [
+    132,
+    558,
+    410,
+    622
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace row value, right-aligned.",
+   "text": "32K",
+   "bbox": [
+    420,
+    558,
+    685,
+    622
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector database icon in forest green.",
+   "bbox": [
+    60,
+    682,
+    112,
+    736
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "KV",
+   "bbox": [
+    132,
+    676,
+    410,
+    740
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace row value, right-aligned.",
+   "text": "int8",
+   "bbox": [
+    420,
+    676,
+    685,
+    740
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted rounded row band.",
+   "bbox": [
+    40,
+    768,
+    700,
+    876
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector eye-off icon in forest green.",
+   "bbox": [
+    60,
+    800,
+    112,
+    854
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "Vision",
+   "bbox": [
+    132,
+    794,
+    410,
+    858
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace row value, right-aligned.",
+   "text": "off",
+   "bbox": [
+    420,
+    794,
+    685,
+    858
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector gear icon in forest green.",
+   "bbox": [
+    60,
+    918,
+    112,
+    972
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "Engine",
+   "bbox": [
+    132,
+    912,
+    410,
+    976
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace row value, right-aligned.",
+   "text": "0.1.74",
+   "bbox": [
+    420,
+    912,
+    685,
+    976
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A solid forest-green rounded panel title bar.",
+   "bbox": [
+    730,
+    180,
+    1360,
+    234
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold uppercase sans-serif.",
+   "text": "A/B vs SWIFT 1.5",
+   "bbox": [
+    750,
+    188,
+    1340,
+    226
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A forest-green header bar.",
+   "bbox": [
+    730,
+    242,
+    1360,
+    292
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell.",
+   "text": "METRIC",
+   "bbox": [
+    745,
+    248,
+    1000,
+    286
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell.",
+   "text": "SWIFT",
+   "bbox": [
+    1005,
+    248,
+    1120,
+    286
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell.",
+   "text": "QWEN4",
+   "bbox": [
+    1125,
+    248,
+    1245,
+    286
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell.",
+   "text": "DELTA",
+   "bbox": [
+    1250,
+    248,
+    1352,
+    286
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted rounded row band.",
+   "bbox": [
+    730,
+    296,
+    1360,
+    400
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif metric.",
+   "text": "Decode",
+   "bbox": [
+    745,
+    320,
+    1000,
+    382
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "19.4",
+   "bbox": [
+    1005,
+    320,
+    1120,
+    382
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Forest-green bold monospace value, right-aligned.",
+   "text": "38.2",
+   "bbox": [
+    1125,
+    320,
+    1245,
+    382
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Amber bold monospace delta, right-aligned.",
+   "text": "+97%",
+   "bbox": [
+    1250,
+    320,
+    1352,
+    382
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif metric.",
+   "text": "Prompt 4K",
+   "bbox": [
+    745,
+    432,
+    1000,
+    494
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "241.3",
+   "bbox": [
+    1005,
+    432,
+    1120,
+    494
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Forest-green bold monospace value, right-aligned.",
+   "text": "519.2",
+   "bbox": [
+    1125,
+    432,
+    1245,
+    494
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Amber bold monospace delta, right-aligned.",
+   "text": "+115%",
+   "bbox": [
+    1250,
+    432,
+    1352,
+    494
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted rounded row band.",
+   "bbox": [
+    730,
+    520,
+    1360,
+    624
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif metric.",
+   "text": "Prompt 16K",
+   "bbox": [
+    745,
+    544,
+    1000,
+    606
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "203.1",
+   "bbox": [
+    1005,
+    544,
+    1120,
+    606
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Forest-green bold monospace value, right-aligned.",
+   "text": "497.4",
+   "bbox": [
+    1125,
+    544,
+    1245,
+    606
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Amber bold monospace delta, right-aligned.",
+   "text": "+145%",
+   "bbox": [
+    1250,
+    544,
+    1352,
+    606
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif metric.",
+   "text": "TTFT 4K",
+   "bbox": [
+    745,
+    656,
+    1000,
+    718
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "16.73",
+   "bbox": [
+    1005,
+    656,
+    1120,
+    718
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Forest-green bold monospace value, right-aligned.",
+   "text": "7.78",
+   "bbox": [
+    1125,
+    656,
+    1245,
+    718
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Amber bold monospace delta, right-aligned.",
+   "text": "-53%",
+   "bbox": [
+    1250,
+    656,
+    1352,
+    718
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted rounded row band.",
+   "bbox": [
+    730,
+    744,
+    1360,
+    848
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif metric.",
+   "text": "Cache hit",
+   "bbox": [
+    745,
+    768,
+    1000,
+    830
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "71.0%",
+   "bbox": [
+    1005,
+    768,
+    1120,
+    830
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Forest-green bold monospace value, right-aligned.",
+   "text": "70.7%",
+   "bbox": [
+    1125,
+    768,
+    1245,
+    830
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Amber bold monospace delta, right-aligned.",
+   "text": "~0%",
+   "bbox": [
+    1250,
+    768,
+    1352,
+    830
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A solid forest-green rounded panel title bar.",
+   "bbox": [
+    1390,
+    180,
+    1900,
+    234
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold uppercase sans-serif.",
+   "text": "ENGINE FACTS",
+   "bbox": [
+    1410,
+    188,
+    1880,
+    226
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A forest-green header bar.",
+   "bbox": [
+    1390,
+    242,
+    1900,
+    292
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell.",
+   "text": "FIELD",
+   "bbox": [
+    1405,
+    248,
+    1640,
+    286
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell, right-aligned.",
+   "text": "VALUE",
+   "bbox": [
+    1650,
+    248,
+    1882,
+    286
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted rounded row band.",
+   "bbox": [
+    1390,
+    296,
+    1900,
+    392
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif label.",
+   "text": "expert slots",
+   "bbox": [
+    1405,
+    318,
+    1660,
+    378
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "1873",
+   "bbox": [
+    1670,
+    318,
+    1882,
+    378
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif label.",
+   "text": "CPU workers",
+   "bbox": [
+    1405,
+    416,
+    1660,
+    476
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "11",
+   "bbox": [
+    1670,
+    416,
+    1882,
+    476
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted rounded row band.",
+   "bbox": [
+    1390,
+    492,
+    1900,
+    588
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif label.",
+   "text": "chunk",
+   "bbox": [
+    1405,
+    514,
+    1660,
+    574
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "2816",
+   "bbox": [
+    1670,
+    514,
+    1882,
+    574
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif label.",
+   "text": "PCIe",
+   "bbox": [
+    1405,
+    612,
+    1660,
+    672
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark monospace value, right-aligned.",
+   "text": "12.4 GB/s",
+   "bbox": [
+    1670,
+    612,
+    1882,
+    672
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif small title.",
+   "text": "Cache hit",
+   "bbox": [
+    1420,
+    700,
+    1880,
+    748
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A flat-vector donut ring mostly forest green with a small amber slice.",
+   "bbox": [
+    1450,
+    760,
+    1850,
+    1020
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Very large dark bold number centered in the donut hole.",
+   "text": "70.7%",
+   "bbox": [
+    1540,
+    855,
+    1740,
+    930
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Small dark grey label under the number.",
+   "text": "Swift 71.0%",
+   "bbox": [
+    1500,
+    935,
+    1770,
+    985
+   ]
+  }
+ ]
+}

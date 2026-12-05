@@ -1,144 +1,171 @@
 {
- "question": "怎样用 MOSS-Image 稳定生成文字准确、版面可控的技术图／架构图，并把提示词与成品一起留存？",
- "trigger": [
-  "要生成带英文标签的架构图、流程图、信息图或海报",
-  "要写 MOSS-Image 长提示词或 JSON Layout 提示词",
-  "生成结果文字拼错、背景棋盘格、元素位置不对，需要调提示词"
- ],
- "decision": [
-  "散文 caption：视觉自然、箭头语义较好，位置靠描述",
-  "JSON Layout：文字与元素位置精确、草稿可编辑复用，箭头方向较弱",
-  "改用 Mermaid／Excalidraw／代码画图（需要逐字精确的可编辑矢量图时）"
- ],
- "evidence": [
-  "出图尺寸与背景是否为单一纯色",
-  "引号内文字是否全部拼写正确",
-  "箭头方向与元素关系是否符合提示词",
-  "多个 seed 中可用成品的比例"
- ],
- "success_measure": "一张 1936x1088 PNG，背景无棋盘格、所有标签拼写正确、箭头方向符合意图；同时留下 prompt/negative/draft 便于复现",
- "outcome": "生成并保存一张可用于文档配图的 MOSS-Image 技术图（PNG + 提示词 + 可编辑 Layout 草稿）",
- "intended_users": [
-  "写技术文档、需要架构图配图的工程师",
-  "做信息图／海报的创作者"
- ],
- "input_types": [
-  "文字描述",
-  "Layout 草稿 JSON",
-  "现有提示词文件"
- ],
- "output_artifacts": [
-  "PNG 成品（1936x1088）",
-  "编译后的模型提示词",
-  "negative 提示词",
-  "可编辑 Layout 草稿"
- ],
- "use_cases": [
-  "Prometheus 式系统架构图",
-  "信息图／知识卡",
-  "海报标题与分区排版",
-  "UI 示意与流程图"
- ],
- "examples": [
-  {
-   "invocation": "/moss-image-diagram-skill 帮我画一张 Prometheus 架构图，含 Alertmanager 和 Grafana",
-   "description": "先按散文路线生图；位置不理想再切 Layout"
+  "question": "怎样用 MOSS-Image 稳定生成文字准确、版面可控的技术图／架构图，并把提示词与成品一起留存？",
+  "trigger": [
+    "要生成带英文标签的架构图、流程图、信息图或海报",
+    "要写 MOSS-Image 长提示词或 JSON Layout 提示词",
+    "生成结果文字拼错、背景棋盘格、元素位置不对，需要调提示词"
+  ],
+  "decision": [
+    "散文 caption：视觉自然、箭头语义较好，位置靠描述",
+    "JSON Layout：文字与元素位置精确、草稿可编辑复用，箭头方向较弱",
+    "改用 Mermaid／Excalidraw／代码画图（需要逐字精确的可编辑矢量图时）"
+  ],
+  "evidence": [
+    "出图尺寸与背景是否为单一纯色",
+    "引号内文字是否全部拼写正确",
+    "箭头方向与元素关系是否符合提示词",
+    "多个 seed 中可用成品的比例"
+  ],
+  "success_measure": "一张背景无棋盘格、所有标签拼写正确、箭头方向符合意图的 PNG；尺寸以所选 workflow 为准；同时留下 prompt/negative/draft 便于复现",
+  "outcome": "生成并保存一张可用于文档配图的 MOSS-Image 技术图（PNG + 提示词 + 可编辑 Layout 草稿）",
+  "intended_users": [
+    "写技术文档、需要架构图配图的工程师",
+    "做信息图／海报的创作者"
+  ],
+  "input_types": [
+    "文字描述",
+    "Layout 草稿 JSON",
+    "现有提示词文件"
+  ],
+  "output_artifacts": [
+    "PNG 成品（尺寸随 workflow，默认 1936x1088）",
+    "编译后的模型提示词",
+    "negative 提示词",
+    "可编辑 Layout 草稿"
+  ],
+  "use_cases": [
+    "Prometheus 式系统架构图",
+    "信息图／知识卡",
+    "海报标题与分区排版",
+    "UI 示意与流程图"
+  ],
+  "examples": [
+    {
+      "invocation": "/moss-image-diagram-skill 帮我画一张 Prometheus 架构图，含 Alertmanager 和 Grafana",
+      "description": "先按散文路线生图；位置不理想再切 Layout"
+    },
+    {
+      "invocation": "/moss-image-diagram-skill 把这张图的标题和三个卡片精确放到指定位置",
+      "description": "改 Layout 草稿的框与文字，重新编译并扫 seed"
+    },
+    {
+      "invocation": "/moss-image-diagram-skill 为什么我的图背景有棋盘格、标题拼错了？",
+      "description": "检查 negative 与文字引号，按 references 修正"
+    }
+  ],
+  "permissions_systems": [
+    "读写本地输出目录",
+    "读取项目根目录 .env 中的 COMFYUI_URL（不读取其他键、不执行文件）",
+    "访问 ComfyUI（默认 http://192.168.1.8:8188，可由 .env 或 --server 覆盖）",
+    "不调用外部生图 API"
+  ],
+  "typical_completion_time": "2-5 分钟（含 3 张生图）",
+  "compatibility": {
+    "declared": [
+      "opencode",
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini"
+    ],
+    "certified": []
   },
-  {
-   "invocation": "/moss-image-diagram-skill 把这张图的标题和三个卡片精确放到指定位置",
-   "description": "改 Layout 草稿的框与文字，重新编译并扫 seed"
+  "environment": {
+    "documentation_sources": [
+      "OpenMOSS/MOSS-Image USERGUIDE 与 Prompt Enhancer skill",
+      "MOSS-Image Technical Report (arXiv:2610.23374) §5.4.1",
+      "ComfyUI MOSS-Image 官方教程"
+    ],
+    "data_sources": [
+      "使用者提供的描述或 Layout 草稿"
+    ],
+    "required_capabilities": [
+      "Python 3.10+",
+      "本机 ComfyUI + MOSS-Image-SFT 权重"
+    ],
+    "readiness_checks": [
+      "curl http://127.0.0.1:8188/system_stats 有回应",
+      "workflow 与 negative 档案存在"
+    ]
   },
-  {
-   "invocation": "/moss-image-diagram-skill 为什么我的图背景有棋盘格、标题拼错了？",
-   "description": "检查 negative 与文字引号，按 references 修正"
-  }
- ],
- "permissions_systems": [
-  "读写本地输出目录",
-  "读取项目根目录 .env 中的 COMFYUI_URL（不读取其他键、不执行文件）",
-  "访问 ComfyUI（默认 http://192.168.1.8:8188，可由 .env 或 --server 覆盖）",
-  "不调用外部生图 API"
- ],
- "typical_completion_time": "2-5 分钟（含 3 张生图）",
- "compatibility": {
-  "declared": ["opencode", "claude-code", "codex", "cursor", "gemini"],
-  "certified": []
- },
- "environment": {
-  "documentation_sources": [
-   "OpenMOSS/MOSS-Image USERGUIDE 与 Prompt Enhancer skill",
-   "MOSS-Image Technical Report (arXiv:2610.23374) §5.4.1",
-   "ComfyUI MOSS-Image 官方教程"
-  ],
-  "data_sources": ["使用者提供的描述或 Layout 草稿"],
-  "required_capabilities": ["Python 3.10+", "本机 ComfyUI + MOSS-Image-SFT 权重"],
-  "readiness_checks": [
-   "curl http://127.0.0.1:8188/system_stats 有回应",
-   "workflow 与 negative 档案存在"
-  ]
- },
- "risk": {
-  "tier": "low",
-  "permissions": ["在指定输出目录写入新图与提示词", "向本机 ComfyUI 提交任务"],
-  "mutation_boundary": "read-only",
-  "approval_required": [],
-  "note": "只新增产物；同名文件不自动覆盖；只读取项目 .env 的 COMFYUI_URL，不读取或回传其他环境变量"
- },
- "software_mutation": {
-  "applies": false,
-  "note": "只产生图片与提示词文件，不改应用程序码或资料结构"
- },
- "data_interfaces": {
-  "applies": true,
-  "interface_types": ["structured-file"],
-  "authoritative_sources": [
-   "OpenMOSS/MOSS-Image Layout schema (USERGUIDE.md + prompt-enhancer/references/layout.md)",
-   "项目根目录 .env 中的 COMFYUI_URL"
-  ],
-  "entities": ["Layout 草稿", "编译后的 Layout 提示词", "ComfyUI 服务地址配置"],
-  "identifiers": ["Layout 草稿.items[].label", ".env 键 COMFYUI_URL"],
-  "relationships": [
-   "items[].bbox 以绝对像素定位元素，编译后转成以画布中心为原点的 yxyx",
-   "COMFYUI_URL 决定 comfy_run.py 提交任务的目标服务"
-  ],
-  "field_semantics": [
-   "草稿 bbox 为 [x_min,y_min,x_max,y_max]，左上原点；编译后为 [y_min,x_min,y_max,x_max]，画布中心原点",
-   "width/height 必须是 16 的倍数且等于出图尺寸",
-   "COMFYUI_URL 必须是 http(s)://host[:port]，不含路径、查询或凭据"
-  ],
-  "invariants": [
-   "草稿与编译结果不能混用坐标空间",
-   "--server 显式参数始终覆盖 .env 与默认值",
-   ".env 缺 COMFYUI_URL 时回退默认地址"
-  ],
-  "freshness_and_pagination": ["本地文件，无分页；每次运行重新读取"],
-  "nullability": ["COMFYUI_URL 可缺省；缺省时用默认地址"],
-  "readiness_checks": [
-   "python3 scripts/tests/test_config.py 全部通过",
-   "curl http://192.168.1.8:8188/system_stats 有回应（或 .env 指向的地址）"
-  ]
- },
- "semantic_recon": {
-  "applies": false,
-  "note": "没有外部结构化资料来源；ComfyUI 仅作为本地生成工具"
- },
- "semantic_contract": {
-  "applies": false,
-  "note": "图面内容由使用者描述决定，不涉及组织语义定义"
- },
- "routing_tests": {
-  "should_trigger": [
-   "用 MOSS-Image 画一张带文字的系统架构图",
-   "MOSS-Image 的 layout 提示词怎么写",
-   "帮我扫几个 seed 挑一张文字正确的图",
-   "生图的标签拼错了怎么修"
-  ],
-  "should_not_trigger": [
-   "把 PNG 去背变成像素素材",
-   "把角色降采样到 60px 并检查用色数",
-   "把这段 MIDI 转成 NES 音色",
-   "画一张可编辑的 Mermaid 流程图"
-  ]
- },
- "support_tier": "community"
+  "risk": {
+    "tier": "low",
+    "permissions": [
+      "在指定输出目录写入新图与提示词",
+      "向本机 ComfyUI 提交任务"
+    ],
+    "mutation_boundary": "read-only",
+    "approval_required": [],
+    "note": "只新增产物；同名文件不自动覆盖；只读取项目 .env 的 COMFYUI_URL，不读取或回传其他环境变量"
+  },
+  "software_mutation": {
+    "applies": false,
+    "note": "只产生图片与提示词文件，不改应用程序码或资料结构"
+  },
+  "data_interfaces": {
+    "applies": true,
+    "interface_types": [
+      "structured-file"
+    ],
+    "authoritative_sources": [
+      "OpenMOSS/MOSS-Image Layout schema (USERGUIDE.md + prompt-enhancer/references/layout.md)",
+      "项目根目录 .env 中的 COMFYUI_URL"
+    ],
+    "entities": [
+      "Layout 草稿",
+      "编译后的 Layout 提示词",
+      "ComfyUI 服务地址配置"
+    ],
+    "identifiers": [
+      "Layout 草稿.items[].label",
+      ".env 键 COMFYUI_URL"
+    ],
+    "relationships": [
+      "items[].bbox 以绝对像素定位元素，编译后转成以画布中心为原点的 yxyx",
+      "COMFYUI_URL 决定 comfy_run.py 提交任务的目标服务"
+    ],
+    "field_semantics": [
+      "草稿 bbox 为 [x_min,y_min,x_max,y_max]，左上原点；编译后为 [y_min,x_min,y_max,x_max]，画布中心原点",
+      "width/height 必须是 16 的倍数且等于出图尺寸",
+      "COMFYUI_URL 必须是 http(s)://host[:port]，不含路径、查询或凭据"
+    ],
+    "invariants": [
+      "草稿与编译结果不能混用坐标空间",
+      "--server 显式参数始终覆盖 .env 与默认值",
+      ".env 缺 COMFYUI_URL 时回退默认地址"
+    ],
+    "freshness_and_pagination": [
+      "本地文件，无分页；每次运行重新读取"
+    ],
+    "nullability": [
+      "COMFYUI_URL 可缺省；缺省时用默认地址"
+    ],
+    "readiness_checks": [
+      "python3 scripts/tests/test_config.py 全部通过",
+      "curl http://192.168.1.8:8188/system_stats 有回应（或 .env 指向的地址）"
+    ]
+  },
+  "semantic_recon": {
+    "applies": false,
+    "note": "没有外部结构化资料来源；ComfyUI 仅作为本地生成工具"
+  },
+  "semantic_contract": {
+    "applies": false,
+    "note": "图面内容由使用者描述决定，不涉及组织语义定义"
+  },
+  "routing_tests": {
+    "should_trigger": [
+      "用 MOSS-Image 画一张带文字的系统架构图",
+      "MOSS-Image 的 layout 提示词怎么写",
+      "帮我扫几个 seed 挑一张文字正确的图",
+      "生图的标签拼错了怎么修"
+    ],
+    "should_not_trigger": [
+      "把 PNG 去背变成像素素材",
+      "把角色降采样到 60px 并检查用色数",
+      "把这段 MIDI 转成 NES 音色",
+      "画一张可编辑的 Mermaid 流程图"
+    ]
+  },
+  "support_tier": "community"
 }

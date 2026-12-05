@@ -1,17 +1,18 @@
 A finished flat-vector illustrated data-card poster, 16:9 landscape, warm retro editorial style, crisp hard edges, no gradients, no 3D rendering, no perspective.
 
-One single flat solid cream field #FBF1C7 fills the entire canvas from corner to corner, no checkerboard, no transparency pattern, no scenery. A thin forest-green vertical bar runs along the far left edge.
+[BACKGROUND] fills the entire canvas corner to corner, one single solid colour, no checkerboard, no transparency pattern, no scenery. A thin [ACCENT_1] vertical bar runs along the far left edge.
 
-At the top left, the exact title "[TITLE]" in large dark charcoal sans-serif. Directly below it, the exact subtitle "[SUBTITLE]" in dark sage-green monospace.
+At the top left, the exact title "[TITLE]" in large dark sans-serif. Directly below it, the exact subtitle "[SUBTITLE]" in [ACCENT_1] monospace.
 
-The lower two-thirds is split into two halves.
+The lower two-thirds splits into two halves.
 
-LEFT HALF: a large clean flat-vector illustration of [SUBJECT — one concrete object or scene for the article's domain, e.g. a microscope with cells, a bridge with load arrows, a transistor on a circuit, a coffee roaster with beans, a telescope with stars]. Keep it to one subject with at most two supporting parts, drawn in dark charcoal outline with cream / muted-tan fills and forest-green accents. If the article explains a flow, add one bold forest-green arrow labeled exactly "[FLOW LABEL]" moving into the subject, then a short trail of small forest-green squares leaving it labeled exactly "[OUTPUT LABEL]". Clean minimal shapes only, no brand logos.
+LEFT HALF: a large clean flat-vector illustration of [SUBJECT — one concrete object or scene for the article's domain; e.g. microscope with cells, bridge with load arrows, graphics card, coffee roaster, telescope]. One subject with at most two supporting parts, dark outline + cream/tan fills + [ACCENT_1] accents. If the article explains a flow, add one bold [ACCENT_1] arrow labeled exactly "[FLOW LABEL]" flowing into the subject, then a short trail of small [ACCENT_1] squares leaving it labeled exactly "[OUTPUT LABEL]". Minimal shapes only, no brand logos.
 
-RIGHT HALF: two stacked rounded data cards with thin muted-tan outlines. The top card has a forest-green accent strip and the exact title "[METRIC A NAME]" in forest green, with one large number "[METRIC A VALUE]". The bottom card has an orange accent strip and the exact title "[METRIC B NAME]" in orange, with one large number "[METRIC B VALUE]". Below the cards, a small dark-grey line reads exactly "[AGGREGATE NOTE]".
+RIGHT HALF: two stacked rounded data cards with thin [NEUTRAL] outlines. Top card: [ACCENT_1] accent strip, exact title "[METRIC_A_NAME]" in [ACCENT_1], one large number "[METRIC_A_VALUE]". Bottom card: [ACCENT_2] accent strip, exact title "[METRIC_B_NAME]" in [ACCENT_2], one large number "[METRIC_B_VALUE]". Below the cards, one small dark line reads exactly "[AGGREGATE_NOTE]".
 
-At the bottom, a muted-tan footer band holds the exact text "pix-bbs  -  TECH NOTES" on the left and "[KICKER]" on the right in amber monospace.
+Bottom: a [NEUTRAL] footer band holds exact text "[FOOTER_LEFT]" on the left and "[FOOTER_RIGHT]" on the right in [ACCENT_3] monospace.
 
-Strict palette only: cream #FBF1C7, light cream #F2E5BC, muted tan #D5C4A1, dark charcoal #282828, dark sage #3C3836, forest green #427B58, amber #B57614, orange #D65D0E. No extra colors, no logos other than the text, no watermark.
+Strict palette only: [BACKGROUND], [CARD_BG], [NEUTRAL], [INK], [ACCENT_1], [ACCENT_2], [ACCENT_3]. No extra colours, no logos other than the text, no watermark.
 
-All labels must be written exactly as quoted. Replace every [BRACKETED] slot with the article's own content; keep the palette and the layout, swap the subject freely — this template is not tied to computers or hardware.
+All labels must be written exactly as quoted.
+Every [BRACKETED] slot is yours to fill from the article. Style notes: read references/illustration-style.md for suggested palette values and illustration method — those are suggestions, not requirements. Swap the subject, palette, card count and footer freely; this is a scaffold, not a fixed computer/hardware template.

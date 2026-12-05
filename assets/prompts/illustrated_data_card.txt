@@ -1,0 +1,17 @@
+A finished flat-vector illustrated data-card poster, 16:9 landscape, warm retro editorial style, crisp hard edges, no gradients, no 3D rendering, no perspective.
+
+One single flat solid cream field #FBF1C7 fills the entire canvas from corner to corner, no checkerboard, no transparency pattern, no scenery. A thin forest-green vertical bar runs along the far left edge.
+
+At the top left, the exact title "[TITLE]" in large dark charcoal sans-serif. Directly below it, the exact subtitle "[SUBTITLE]" in dark sage-green monospace.
+
+The lower two-thirds is split into two halves.
+
+LEFT HALF: a large clean flat-vector illustration of [SUBJECT — one concrete object or scene for the article's domain, e.g. a microscope with cells, a bridge with load arrows, a transistor on a circuit, a coffee roaster with beans, a telescope with stars]. Keep it to one subject with at most two supporting parts, drawn in dark charcoal outline with cream / muted-tan fills and forest-green accents. If the article explains a flow, add one bold forest-green arrow labeled exactly "[FLOW LABEL]" moving into the subject, then a short trail of small forest-green squares leaving it labeled exactly "[OUTPUT LABEL]". Clean minimal shapes only, no brand logos.
+
+RIGHT HALF: two stacked rounded data cards with thin muted-tan outlines. The top card has a forest-green accent strip and the exact title "[METRIC A NAME]" in forest green, with one large number "[METRIC A VALUE]". The bottom card has an orange accent strip and the exact title "[METRIC B NAME]" in orange, with one large number "[METRIC B VALUE]". Below the cards, a small dark-grey line reads exactly "[AGGREGATE NOTE]".
+
+At the bottom, a muted-tan footer band holds the exact text "pix-bbs  -  TECH NOTES" on the left and "[KICKER]" on the right in amber monospace.
+
+Strict palette only: cream #FBF1C7, light cream #F2E5BC, muted tan #D5C4A1, dark charcoal #282828, dark sage #3C3836, forest green #427B58, amber #B57614, orange #D65D0E. No extra colors, no logos other than the text, no watermark.
+
+All labels must be written exactly as quoted. Replace every [BRACKETED] slot with the article's own content; keep the palette and the layout, swap the subject freely — this template is not tied to computers or hardware.

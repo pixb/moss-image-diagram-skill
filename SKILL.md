@@ -109,6 +109,14 @@ COMFYUI_URL=http://192.168.1.8:8188
     （174 字不拆行 3/3 乱码，拆行后 2/2 正确）。竖版图卡用 `assets/workflows/comfyui_25step_spectrum_portrait34.json`
     （3:4）、宋体写 `traditional Chinese serif Songti`，模板 `assets/prompts/chinese_poster_serif.txt`。
 
+## Illustrated data-card（领域无关的插画题图）
+
+有数据的文章要一张「插画 + 数据卡」题图时，用 `assets/prompts/illustrated_data_card.txt`：
+领域无关模板，只描述配色与画法——暖纸底、深墨字、三色强调（绿=主/输入、橙=次/输出、琥珀=补充），
+左侧画文章主题的一个具体物件/场景，右侧放两张指标卡。把 `[SUBJECT]` 等占位换成任意领域的主体即可
+（显卡、显微镜、桥、咖啡机……），不要把它用成只会画计算机。
+Read `references/illustration-style.md` for the full palette suggestions and illustration method.
+
 ## 验收
 
 先跑轻量门禁（需 Pillow，用 ComfyUI 的 python）：
@@ -139,6 +147,7 @@ Read these references as needed:
 - Read `references/case-study-prometheus.md` for Prometheus 架构图的完整实验记录
 - Read `references/evaluation-and-iteration.md` for 箭头措辞、指代消歧、文字压力与跨机复现结论
 - Read `references/diagram-types.md` for 时序图／甘特图／图卡／流程图／分层架构图的实测写法
+- Read `references/illustration-style.md` for 领域无关的插画×数据卡配色建议与画法
 
 ## Gotchas
 
@@ -152,3 +161,5 @@ Read these references as needed:
 - 加 `draw exactly one connector line` / `no duplicate arrows` 约束收益很小；多余连线按人工修整处理。
 - prompt + seed 只复现构图，不复现像素；严格复现要记录服务器地址与 ComfyUI 版本。
 - OCR 对小字误判较多（实测架构图 14 个标签只命中 9 个）；默认 WARN，别当硬门禁用。
+- 浅色/米色背景会被 `check_diagram.py` 的纯色背景检查误判；加 `--skip-background` 跳过，文字仍要人工核对。
+- MOSS 出图是 1936×1088；要当 16:9 封面用 `magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg` 转，别直接拉伸。

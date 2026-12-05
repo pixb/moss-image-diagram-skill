@@ -10,7 +10,6 @@ LEFT HALF: a large clean flat-vector illustration of [SUBJECT — one concrete o
 
 RIGHT HALF: two stacked rounded data cards with thin [NEUTRAL] outlines. Top card: [ACCENT_1] accent strip, exact title "[METRIC_A_NAME]" in [ACCENT_1], one large number "[METRIC_A_VALUE]". Bottom card: [ACCENT_2] accent strip, exact title "[METRIC_B_NAME]" in [ACCENT_2], one large number "[METRIC_B_VALUE]". Below the cards, one small dark line reads exactly "[AGGREGATE_NOTE]".
 
-Bottom: a [NEUTRAL] footer band holds exact text "[FOOTER_LEFT]" on the left and "[FOOTER_RIGHT]" on the right in [ACCENT_3] monospace.
 
 Strict palette only: [BACKGROUND], [CARD_BG], [NEUTRAL], [INK], [ACCENT_1], [ACCENT_2], [ACCENT_3]. No extra colours, no logos other than the text, no watermark.
 

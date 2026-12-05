@@ -94,6 +94,7 @@ Layout 路线额外产出 `<name>_draft.json`。`--dry-run` 只检查节点映�
 有数据的文章要一张「插画 + 数据卡」题图时，用 `assets/prompts/illustrated_data_card.txt`：
 一个**可替换的脚手架**——占位符填文章主题与指标，配色只给建议值（暖纸底 + 深墨字 + 三色强调），
 版式与领域都可变。任何领域都套：硬件、生物、历史、家电、软件。
+默认**不加底部页脚带/署名条**（不要 `pix-bbs · TECH NOTES` 那条），图片以内容收尾。
 Read `references/illustration-style.md` for the palette suggestions and illustration method.
 
 ## 验收

@@ -8,6 +8,8 @@ The lower two-thirds splits into two halves.
 
 LEFT HALF: a large clean flat-vector illustration of [SUBJECT — one concrete object or scene for the article's domain; e.g. microscope with cells, bridge with load arrows, graphics card, coffee roaster, telescope]. One subject with at most two supporting parts, dark outline + cream/tan fills + [ACCENT_1] accents. If the article explains a flow, add one bold [ACCENT_1] arrow labeled exactly "[FLOW LABEL]" flowing into the subject, then a short trail of small [ACCENT_1] squares leaving it labeled exactly "[OUTPUT LABEL]". Minimal shapes only, no brand logos.
 
+Each data card can carry one small flat-vector icon beside its title (lively, secondary, not over numbers).
+
 RIGHT HALF: two stacked rounded data cards with thin [NEUTRAL] outlines. Top card: [ACCENT_1] accent strip, exact title "[METRIC_A_NAME]" in [ACCENT_1], one large number "[METRIC_A_VALUE]". Bottom card: [ACCENT_2] accent strip, exact title "[METRIC_B_NAME]" in [ACCENT_2], one large number "[METRIC_B_VALUE]". Below the cards, one small dark line reads exactly "[AGGREGATE_NOTE]".
 
 

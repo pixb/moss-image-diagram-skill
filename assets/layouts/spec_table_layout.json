@@ -1,0 +1,343 @@
+{
+ "width": 1936,
+ "height": 1088,
+ "bbox_coord_space": "abs",
+ "bbox_format": "xyxy",
+ "summary": {
+  "meta": [
+   "technical spec table",
+   "flat vector infographic"
+  ],
+  "canvas": "single",
+  "palette": [
+   "#FBF1C7",
+   "#F2E5BC",
+   "#D5C4A1",
+   "#282828",
+   "#427B58",
+   "#B57614"
+  ],
+  "caption": "A clean flat-vector technical specification table poster on a single solid cream background #FBF1C7, crisp hard edges, no gradients, no 3D. At the far left a thin forest-green vertical bar. Title top-left, a forest-green header bar with cream SETTING and VALUE labels, then six rows with a small green icon, a dark label and a right-aligned value, odd rows lightly tinted green. On the right a forest-green cache-hit donut with 70.7% in the center. Thin muted-tan outlines, all text clean sans-serif or monospace."
+ },
+ "items": [
+  {
+   "label": "text",
+   "caption": "Large dark charcoal sans-serif title, top-left.",
+   "text": "Qwen4-35B-A3B configuration",
+   "bbox": [
+    60,
+    40,
+    1180,
+    120
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark sage monospace subtitle under the title.",
+   "text": "Strata 0.2.27 - UD-Q4_K_XL - 8GB VRAM",
+   "bbox": [
+    60,
+    130,
+    1200,
+    180
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A solid forest-green rounded header bar spanning the table width, cream text on it.",
+   "bbox": [
+    60,
+    220,
+    1320,
+    300
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell, left.",
+   "text": "SETTING",
+   "bbox": [
+    110,
+    235,
+    700,
+    285
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Cream bold sans-serif header cell, right-aligned.",
+   "text": "VALUE",
+   "bbox": [
+    980,
+    235,
+    1270,
+    285
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted row band with rounded corners.",
+   "bbox": [
+    60,
+    307,
+    1320,
+    415
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector cube icon in forest green, left of the row label.",
+   "bbox": [
+    92,
+    333,
+    150,
+    395
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "Model",
+   "bbox": [
+    180,
+    333,
+    860,
+    403
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Outfit monospace row value, right-aligned.",
+   "text": "Qwen4-35B-A3B",
+   "bbox": [
+    900,
+    333,
+    1300,
+    403
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector window icon in forest green, left of the row label.",
+   "bbox": [
+    92,
+    438,
+    150,
+    500
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "Context",
+   "bbox": [
+    180,
+    438,
+    860,
+    508
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Outfit monospace row value, right-aligned.",
+   "text": "32K",
+   "bbox": [
+    900,
+    438,
+    1300,
+    508
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted row band with rounded corners.",
+   "bbox": [
+    60,
+    517,
+    1320,
+    625
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector database icon in forest green, left of the row label.",
+   "bbox": [
+    92,
+    543,
+    150,
+    605
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "KV",
+   "bbox": [
+    180,
+    543,
+    860,
+    613
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Outfit monospace row value, right-aligned.",
+   "text": "int8",
+   "bbox": [
+    900,
+    543,
+    1300,
+    613
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector gear icon in forest green, left of the row label.",
+   "bbox": [
+    92,
+    648,
+    150,
+    710
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "Engine",
+   "bbox": [
+    180,
+    648,
+    860,
+    718
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Outfit monospace row value, right-aligned.",
+   "text": "0.1.74",
+   "bbox": [
+    900,
+    648,
+    1300,
+    718
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A very light green tinted row band with rounded corners.",
+   "bbox": [
+    60,
+    727,
+    1320,
+    835
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector chip icon in forest green, left of the row label.",
+   "bbox": [
+    92,
+    753,
+    150,
+    815
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "VRAM",
+   "bbox": [
+    180,
+    753,
+    860,
+    823
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Outfit monospace row value, right-aligned.",
+   "text": "8 GB",
+   "bbox": [
+    900,
+    753,
+    1300,
+    823
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A small flat-vector memory-stick icon in forest green, left of the row label.",
+   "bbox": [
+    92,
+    858,
+    150,
+    920
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif row label.",
+   "text": "RAM",
+   "bbox": [
+    180,
+    858,
+    860,
+    928
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Outfit monospace row value, right-aligned.",
+   "text": "62.6 GiB",
+   "bbox": [
+    900,
+    858,
+    1300,
+    928
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Dark charcoal sans-serif small panel title above the donut.",
+   "text": "Cache hit",
+   "bbox": [
+    1420,
+    240,
+    1840,
+    300
+   ]
+  },
+  {
+   "label": "object",
+   "caption": "A flat-vector donut ring mostly forest green with a small amber slice, thin outline.",
+   "bbox": [
+    1420,
+    320,
+    1840,
+    760
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Very large dark charcoal bold number centered in the donut hole.",
+   "text": "70.7%",
+   "bbox": [
+    1520,
+    500,
+    1740,
+    590
+   ]
+  },
+  {
+   "label": "text",
+   "caption": "Small dark grey label under the donut number.",
+   "text": "Swift 71.0%",
+   "bbox": [
+    1500,
+    610,
+    1760,
+    660
+   ]
+  }
+ ]
+}

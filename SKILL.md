@@ -55,6 +55,8 @@ provenance:
 
 不确定时先用散文；要重排／改字／对齐网格再用 Layout。
 
+**复杂表格 / 图标 / 多文字块混排 → 直接用 JSON Layout，不要用散文。** 散文对密集小字极易写错（实测 `62.6 GiB` 被写成 `32.6/82.6`）；改成逐元素 Layout（每个单元格一个 `text` 项、每个图标/面板一个 `object` 项）后，规格表可 3/3 全对。草稿写 `abs`/`xyxy` + `width/height`（本机 1936×1088），用 `run_diagram.py --draft` 自动编译出图。示例：`assets/layouts/spec_table_layout.json`。
+
 ## 快速开始
 
 ```bash

@@ -26,3 +26,10 @@
 - 架构图属于「文字＋空间关系密集」的图形，官方数据支持用详细 caption，位置严格时用 Layout。
 - 图标语义与箭头方向属于「关系」而非「位置」，Layout 的框管不到，仍要靠 caption 描述，并扫 seed 人工挑。
 - 图的用途是**配图/示意**；文档级精确矢量图请用 Mermaid／Excalidraw／代码绘制。
+
+## 官方推荐推理参数（USERGUIDE）
+
+- 分辨率 1M/1.5M/2M 像素（16 的倍数）；最佳 **≥50 步**，CFG **3.0**（3–6），Euler，Shift 5.0。
+- 长提示词 CFG 3.0 足够；短提示词可适当提高 CFG。
+- 本机 25 步 + CFG 2.5 + er_sde/Spectrum 更快；复杂表格/密集文字若拼错，先试提高步数或改用 JSON Layout。
+- 官方短 negative 足够：`nsfw, worst quality, bad anatomy, watermark, jpeg artifact`。

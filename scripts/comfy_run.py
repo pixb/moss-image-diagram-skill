@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""comfy_run.py — 直接把工作流送進本機 ComfyUI 生圖，並把結果抓回來。
+"""comfy_run.py — submit an API-format workflow to a ComfyUI server and download the image.
 
-到目前為止，這條產線還需要「你自己去 ComfyUI 按 Queue」。這支腳本把最後一段也接起來：
-讀 API 格式的工作流、換掉正／負向提示詞與 seed、送出、等完成、下載圖片。
+The usual pipeline still requires pressing Queue in ComfyUI by hand; this script closes
+that last step: load an API-format workflow, replace the positive/negative prompts and
+seed, submit, wait for completion, and download the result.
 
-用法：
+Usage:
 
-    # 最常用：改提示詞 + 固定 seed，輸出到指定資料夾
-    python3 comfy_run.py --workflow assets/workflows/comfyui_25step_spectrum.json \\
-        --positive prompt.txt --negative neg.txt --seed 12345 \\
-        --outdir ~/Downloads/moss_out
+    # Most common: change the prompt, pin the seed, write into an output folder
+    python3 comfy_run.py --workflow assets/workflows/comfyui_25step_spectrum.json \
+        --positive prompt.txt --negative neg.txt --seed 12345 \
+        --outdir out
 
-    # 掃 8 個 seed（提示詞不變）
+    # Sweep eight seeds (same prompt)
     python3 comfy_run.py --workflow ... --positive prompt.txt --seeds 8 --outdir out
 
-    # 只印出對應到的節點（不送出）——先確認工作流結構沒改
+    # Only print which nodes would change (no submission) — check the node mapping first
     python3 comfy_run.py --workflow ... --positive prompt.txt --dry-run
 
-為什麼不是「自己打 API」：KSampler 的正／負向是**連線**（`[node_id, slot]`），
-seed 也可能連到 `Seed (rgthree)` 節點。這裡會順著連線找真正的目標節點，
-所以工作流換了節點編號也不會壞。
+Why not call the API directly: the KSampler positive/negative inputs are links
+(`[node_id, slot]`), and the seed may be wired to a `Seed (rgthree)` node. This script
+follows those links to the real target nodes, so changing node ids in the workflow does
+not break it.
 """
 from __future__ import annotations
 
@@ -40,7 +42,7 @@ SEED_HOLDERS = ("Seed (rgthree)", "Seed", "PrimitiveNode", "ImpactWildcardProces
 
 
 def load_text(value: str) -> str:
-    """`--positive` 可以給檔案路徑或直接給字串。"""
+    """`--positive` may be a file path or a literal string."""
     if os.path.isfile(value):
         with open(value, encoding="utf-8") as f:
             return f.read().strip()
@@ -55,7 +57,7 @@ def find(wf: dict, types: tuple[str, ...]) -> str | None:
 
 
 def resolve_link(wf: dict, link) -> tuple[str, int] | None:
-    """把 `[node_id, slot]` 連線解析成 (node_id, slot)；不是連線就回 None。"""
+    """Resolve a `[node_id, slot]` link into (node_id, slot); None if it is not a link."""
     if isinstance(link, list) and len(link) == 2 and isinstance(link[0], (str, int)):
         return str(link[0]), int(link[1])
     return None
@@ -63,11 +65,11 @@ def resolve_link(wf: dict, link) -> tuple[str, int] | None:
 
 def apply(wf: dict, positive: str | None, negative: str | None,
           seed: int | None) -> list[str]:
-    """把提示詞與 seed 換掉，回傳做過的動作（給人看的）。"""
+    """Replace prompts and seed; return a human-readable list of changes."""
     notes: list[str] = []
     ks = find(wf, SAMPLERS)
     if not ks:
-        raise SystemExit("ERROR 工作流裡找不到 KSampler，這支腳本只支援常見的 ComfyUI 取樣工作流")
+        raise SystemExit("ERROR no KSampler in the workflow; only common ComfyUI sampling workflows are supported")
     ins = wf[ks]["inputs"]
     for key, text in (("positive", positive), ("negative", negative)):
         if text is None:
@@ -76,23 +78,23 @@ def apply(wf: dict, positive: str | None, negative: str | None,
         if link:
             tid = link[0]
             wf[tid].setdefault("inputs", {})["text"] = text
-            notes.append(f"{key}: 節點 #{tid}（{wf[tid].get('class_type')}）")
+            notes.append(f"{key}: node #{tid} ({wf[tid].get('class_type')})")
         else:
             ins[key] = text
-            notes.append(f"{key}: 寫進 KSampler 本身")
+            notes.append(f"{key}: written into the KSampler itself")
     if seed is not None:
         link = resolve_link(wf, ins.get("seed"))
         if link:
             wf[link[0]].setdefault("inputs", {})["seed"] = seed
-            notes.append(f"seed: 節點 #{link[0]}（{wf[link[0]].get('class_type')}）")
+            notes.append(f"seed: node #{link[0]} ({wf[link[0]].get('class_type')})")
         else:
             ins["seed"] = seed
-            notes.append("seed: 寫進 KSampler 本身")
+            notes.append("seed: written into the KSampler itself")
     return notes
 
 
 def submit(server: str, wf: dict) -> str:
-    body = json.dumps({"prompt": wf, "client_id": "moss-image-asset-skill"}).encode()
+    body = json.dumps({"prompt": wf, "client_id": "moss-image-diagram-skill"}).encode()
     req = urllib.request.Request(f"{server}/prompt", data=body,
                                  headers={"Content-Type": "application/json"})
     try:
@@ -100,7 +102,7 @@ def submit(server: str, wf: dict) -> str:
             return json.load(r)["prompt_id"]
     except urllib.error.HTTPError as e:
         detail = e.read().decode()[:1500]
-        raise SystemExit(f"ERROR ComfyUI 拒絕了工作流（HTTP {e.code}）：\n{detail}")
+        raise SystemExit(f"ERROR ComfyUI rejected the workflow (HTTP {e.code}):\n{detail}")
 
 
 def wait(server: str, pid: str, timeout: int) -> dict:
@@ -114,7 +116,7 @@ def wait(server: str, pid: str, timeout: int) -> dict:
             continue
         if pid in h:
             return h[pid]
-    raise SystemExit(f"ERROR 等不到結果（{timeout}s）：{pid}")
+    raise SystemExit(f"ERROR timed out waiting for result ({timeout}s): {pid}")
 
 
 def download(server: str, item: dict, outdir: str, name: str) -> str:
@@ -140,30 +142,30 @@ def run_one(server: str, wf_path: str, positive: str | None, negative: str | Non
     for _nid, out in (hist.get("outputs") or {}).items():
         for item in out.get("images", []):
             path = download(server, item, outdir, name)
-            print(f"  → {path}")
+            print(f"  -> {path}")
             return path
-    raise SystemExit("ERROR 完成但沒有輸出圖片")
+    raise SystemExit("ERROR completed but produced no output image")
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="送工作流到本機 ComfyUI 生圖並取回")
-    ap.add_argument("--workflow", required=True, help="API 格式工作流 JSON")
-    ap.add_argument("--positive", help="正向提示詞（字串或檔案路徑）")
-    ap.add_argument("--negative", help="負向提示詞（字串或檔案路徑）")
+    ap = argparse.ArgumentParser(description="Submit a workflow to a local ComfyUI and retrieve the image")
+    ap.add_argument("--workflow", required=True, help="API-format workflow JSON")
+    ap.add_argument("--positive", help="Positive prompt (string or file path)")
+    ap.add_argument("--negative", help="Negative prompt (string or file path)")
     ap.add_argument("--seed", type=int, default=12345)
-    ap.add_argument("--seeds", type=int, help="連續跑 N 個 seed（seed 起始於 --seed）")
-    ap.add_argument("--server", help="ComfyUI 地址；提供時優先於 .env")
-    ap.add_argument("--env-file", help="明确指定 .env 路径")
+    ap.add_argument("--seeds", type=int, help="Run N consecutive seeds starting at --seed")
+    ap.add_argument("--server", help="ComfyUI address; overrides .env when provided")
+    ap.add_argument("--env-file", help="Explicit path to a .env file")
     ap.add_argument("--outdir", default=".")
     ap.add_argument("--name", default="moss")
-    ap.add_argument("--timeout", type=int, default=600, help="單張等待上限（秒）")
-    ap.add_argument("--dry-run", action="store_true", help="只印出會改哪些節點，不送出")
+    ap.add_argument("--timeout", type=int, default=600, help="Per-image wait limit in seconds")
+    ap.add_argument("--dry-run", action="store_true", help="Only print which nodes would change; do not submit")
     args = ap.parse_args()
 
     try:
         server, source = resolve_server(args.server, args.env_file)
     except ValueError as e:
-        raise SystemExit(f"ERROR ComfyUI 地址設定錯誤：{e}")
+        raise SystemExit(f"ERROR invalid ComfyUI address: {e}")
     print(f"[comfy] server={server} (from {source})")
 
     pos = load_text(args.positive) if args.positive else None
@@ -172,16 +174,16 @@ def main() -> int:
     try:
         with urllib.request.urlopen(f"{server}/system_stats", timeout=10) as r:
             stats = json.load(r)
-        print(f"ComfyUI {stats['system'].get('comfyui_version','?')} 就緒")
+        print(f"ComfyUI {stats['system'].get('comfyui_version','?')} ready")
     except Exception as e:                                    # noqa: BLE001
-        raise SystemExit(f"ERROR 連不上 {server}：{e}（ComfyUI 沒開？）")
+        raise SystemExit(f"ERROR cannot reach {server}: {e} (is ComfyUI running?)")
 
     if args.dry_run:
         with open(args.workflow, encoding="utf-8") as f:
             wf = json.load(f)
         for n in apply(wf, pos, neg, args.seed):
             print(f"  {n}")
-        print("（--dry-run：沒有送出）")
+        print("(--dry-run: nothing was submitted)")
         return 0
 
     os.makedirs(args.outdir, exist_ok=True)

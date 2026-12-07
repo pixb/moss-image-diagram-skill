@@ -1,65 +1,65 @@
 {
-  "question": "怎样用 MOSS-Image 稳定生成文字准确、版面可控的技术图／架构图，并把提示词与成品一起留存？",
+  "question": "How can MOSS-Image reliably produce technical/architecture diagrams with accurate text and a controlled layout, while saving the prompt alongside the finished image?",
   "trigger": [
-    "要生成带英文标签的架构图、流程图、信息图或海报",
-    "要写 MOSS-Image 长提示词或 JSON Layout 提示词",
-    "生成结果文字拼错、背景棋盘格、元素位置不对，需要调提示词"
+    "Generate an architecture diagram, flowchart, infographic or poster with English labels",
+    "Write a long MOSS-Image prompt or a JSON Layout prompt",
+    "Fix misspelled text, checkerboard backgrounds or misplaced elements in a generated image"
   ],
   "decision": [
-    "散文 caption：视觉自然、箭头语义较好，位置靠描述",
-    "JSON Layout：文字与元素位置精确、草稿可编辑复用，箭头方向较弱",
-    "改用 Mermaid／Excalidraw／代码画图（需要逐字精确的可编辑矢量图时）"
+    "Prose caption: natural visuals and better arrow semantics; position relies on description",
+    "JSON Layout: exact text and element positions, editable and reusable draft; weaker arrow direction",
+    "Use Mermaid / Excalidraw / code when a literally exact, editable vector diagram is required"
   ],
   "evidence": [
-    "出图尺寸与背景是否为单一纯色",
-    "引号内文字是否全部拼写正确",
-    "箭头方向与元素关系是否符合提示词",
-    "多个 seed 中可用成品的比例"
+    "Output size and whether the background is one solid colour",
+    "Whether every quoted string is spelled exactly right",
+    "Whether arrow directions and element relationships match the prompt",
+    "Fraction of usable outputs across several seeds"
   ],
-  "success_measure": "一张背景无棋盘格、所有标签拼写正确、箭头方向符合意图的 PNG；尺寸以所选 workflow 为准；同时留下 prompt/negative/draft 便于复现",
-  "outcome": "生成并保存一张可用于文档配图的 MOSS-Image 技术图（PNG + 提示词 + 可编辑 Layout 草稿）",
+  "success_measure": "A PNG with no checkerboard background, correctly spelled labels and arrows pointing as intended; size follows the chosen workflow; prompt/negative/draft are kept for reproduction",
+  "outcome": "Generate and save a MOSS-Image technical diagram suitable for documentation (PNG + prompt + editable Layout draft)",
   "intended_users": [
-    "写技术文档、需要架构图配图的工程师",
-    "做信息图／海报的创作者"
+    "Engineers writing technical documentation who need architecture diagrams",
+    "Creators making infographics and posters"
   ],
   "input_types": [
-    "文字描述",
-    "Layout 草稿 JSON",
-    "现有提示词文件"
+    "Text description",
+    "Layout draft JSON",
+    "Existing prompt file"
   ],
   "output_artifacts": [
-    "PNG 成品（尺寸随 workflow，默认 1936x1088）",
-    "编译后的模型提示词",
-    "negative 提示词",
-    "可编辑 Layout 草稿"
+    "Finished PNG (size follows workflow; bundled default 1936x1088)",
+    "Compiled model prompt",
+    "Negative prompt",
+    "Editable Layout draft"
   ],
   "use_cases": [
-    "Prometheus 式系统架构图",
-    "信息图／知识卡",
-    "海报标题与分区排版",
-    "UI 示意与流程图"
+    "Prometheus-style system architecture diagram",
+    "Infographic / knowledge card",
+    "Poster title and section layout",
+    "UI mockup and flowchart"
   ],
   "examples": [
     {
-      "invocation": "/moss-image-diagram-skill 帮我画一张 Prometheus 架构图，含 Alertmanager 和 Grafana",
-      "description": "先按散文路线生图；位置不理想再切 Layout"
+      "invocation": "/moss-image-diagram-skill draw a Prometheus architecture diagram with Alertmanager and Grafana",
+      "description": "Generate via the prose route first; switch to Layout if positions need fixing"
     },
     {
-      "invocation": "/moss-image-diagram-skill 把这张图的标题和三个卡片精确放到指定位置",
-      "description": "改 Layout 草稿的框与文字，重新编译并扫 seed"
+      "invocation": "/moss-image-diagram-skill place this title and three cards at exact positions",
+      "description": "Edit the Layout boxes and text, recompile, then sweep seeds"
     },
     {
-      "invocation": "/moss-image-diagram-skill 为什么我的图背景有棋盘格、标题拼错了？",
-      "description": "检查 negative 与文字引号，按 references 修正"
+      "invocation": "/moss-image-diagram-skill why does my image have a checkerboard background and a misspelled title?",
+      "description": "Check the negative prompt and quotes around text, then follow the references"
     }
   ],
   "permissions_systems": [
-    "读写本地输出目录",
-    "读取项目根目录 .env 中的 COMFYUI_URL（不读取其他键、不执行文件）",
-    "访问 ComfyUI（默认 http://192.168.1.8:8188，可由 .env 或 --server 覆盖）",
-    "不调用外部生图 API"
+    "Read/write the chosen local output directory",
+    "Read COMFYUI_URL from the project-root .env (no other keys are read and no file is executed)",
+    "Access a local ComfyUI (default http://127.0.0.1:8188, overridable by .env or --server)",
+    "No external image-generation APIs"
   ],
-  "typical_completion_time": "2-5 分钟（含 3 张生图）",
+  "typical_completion_time": "2-5 minutes for three generated images",
   "compatibility": {
     "declared": [
       "opencode",
@@ -72,35 +72,35 @@
   },
   "environment": {
     "documentation_sources": [
-      "OpenMOSS/MOSS-Image USERGUIDE 与 Prompt Enhancer skill",
-      "MOSS-Image Technical Report (arXiv:2610.23374) §5.4.1",
-      "ComfyUI MOSS-Image 官方教程"
+      "OpenMOSS/MOSS-Image USERGUIDE and Prompt Enhancer skill",
+      "MOSS-Image Technical Report (arXiv:2610.23374) section 5.4.1",
+      "ComfyUI MOSS-Image official tutorial"
     ],
     "data_sources": [
-      "使用者提供的描述或 Layout 草稿"
+      "User-provided description or Layout draft"
     ],
     "required_capabilities": [
       "Python 3.10+",
-      "本机 ComfyUI + MOSS-Image-SFT 权重"
+      "Local ComfyUI with MOSS-Image-SFT weights"
     ],
     "readiness_checks": [
-      "curl http://127.0.0.1:8188/system_stats 有回应",
-      "workflow 与 negative 档案存在"
+      "curl http://127.0.0.1:8188/system_stats responds (or the address set in .env)",
+      "Bundled workflow and negative files exist"
     ]
   },
   "risk": {
     "tier": "low",
     "permissions": [
-      "在指定输出目录写入新图与提示词",
-      "向本机 ComfyUI 提交任务"
+      "Write new images and prompt files in the chosen output directory",
+      "Submit jobs to a local ComfyUI"
     ],
     "mutation_boundary": "read-only",
     "approval_required": [],
-    "note": "只新增产物；同名文件不自动覆盖；只读取项目 .env 的 COMFYUI_URL，不读取或回传其他环境变量"
+    "note": "Only new outputs are created; existing files are not silently overwritten; only COMFYUI_URL is read from the project .env, no other environment variables are read or returned"
   },
   "software_mutation": {
     "applies": false,
-    "note": "只产生图片与提示词文件，不改应用程序码或资料结构"
+    "note": "Produces images and prompt files only; does not modify application code or data structures"
   },
   "data_interfaces": {
     "applies": true,
@@ -109,62 +109,62 @@
     ],
     "authoritative_sources": [
       "OpenMOSS/MOSS-Image Layout schema (USERGUIDE.md + prompt-enhancer/references/layout.md)",
-      "项目根目录 .env 中的 COMFYUI_URL"
+      "COMFYUI_URL in the project-root .env"
     ],
     "entities": [
-      "Layout 草稿",
-      "编译后的 Layout 提示词",
-      "ComfyUI 服务地址配置"
+      "Layout draft",
+      "Compiled Layout prompt",
+      "ComfyUI server address configuration"
     ],
     "identifiers": [
-      "Layout 草稿.items[].label",
-      ".env 键 COMFYUI_URL"
+      "Layout draft.items[].label",
+      ".env key COMFYUI_URL"
     ],
     "relationships": [
-      "items[].bbox 以绝对像素定位元素，编译后转成以画布中心为原点的 yxyx",
-      "COMFYUI_URL 决定 comfy_run.py 提交任务的目标服务"
+      "items[].bbox positions elements in absolute pixels and is compiled to centre-origin yxyx",
+      "COMFYUI_URL determines where comfy_run.py submits jobs"
     ],
     "field_semantics": [
-      "草稿 bbox 为 [x_min,y_min,x_max,y_max]，左上原点；编译后为 [y_min,x_min,y_max,x_max]，画布中心原点",
-      "width/height 必须是 16 的倍数且等于出图尺寸",
-      "COMFYUI_URL 必须是 http(s)://host[:port]，不含路径、查询或凭据"
+      "Draft bbox is [x_min,y_min,x_max,y_max] from the top-left; compiled bbox is [y_min,x_min,y_max,x_max] from the canvas centre",
+      "width/height must be multiples of 16 and equal the generation size",
+      "COMFYUI_URL must be http(s)://host[:port], with no path, query or credentials"
     ],
     "invariants": [
-      "草稿与编译结果不能混用坐标空间",
-      "--server 显式参数始终覆盖 .env 与默认值",
-      ".env 缺 COMFYUI_URL 时回退默认地址"
+      "Draft and compiled coordinate spaces must never be mixed",
+      "An explicit --server always overrides .env and the default",
+      "If .env has no COMFYUI_URL, the default address is used"
     ],
     "freshness_and_pagination": [
-      "本地文件，无分页；每次运行重新读取"
+      "Local files; no pagination; re-read on every run"
     ],
     "nullability": [
-      "COMFYUI_URL 可缺省；缺省时用默认地址"
+      "COMFYUI_URL is optional; the default address is used when absent"
     ],
     "readiness_checks": [
-      "python3 scripts/tests/test_config.py 全部通过",
-      "curl http://192.168.1.8:8188/system_stats 有回应（或 .env 指向的地址）"
+      "python3 scripts/tests/test_config.py passes",
+      "curl http://127.0.0.1:8188/system_stats responds (or the address in .env)"
     ]
   },
   "semantic_recon": {
     "applies": false,
-    "note": "没有外部结构化资料来源；ComfyUI 仅作为本地生成工具"
+    "note": "No external structured data source; ComfyUI is a local generation tool"
   },
   "semantic_contract": {
     "applies": false,
-    "note": "图面内容由使用者描述决定，不涉及组织语义定义"
+    "note": "Image content is decided by the user's description; no organizational semantics are involved"
   },
   "routing_tests": {
     "should_trigger": [
-      "用 MOSS-Image 画一张带文字的系统架构图",
-      "MOSS-Image 的 layout 提示词怎么写",
-      "帮我扫几个 seed 挑一张文字正确的图",
-      "生图的标签拼错了怎么修"
+      "Draw a MOSS-Image system architecture diagram with text labels",
+      "How do I write a MOSS-Image layout prompt?",
+      "Sweep a few seeds and pick the image with correct text",
+      "How do I fix misspelled labels in a generated image?"
     ],
     "should_not_trigger": [
-      "把 PNG 去背变成像素素材",
-      "把角色降采样到 60px 并检查用色数",
-      "把这段 MIDI 转成 NES 音色",
-      "画一张可编辑的 Mermaid 流程图"
+      "Remove a PNG background and turn it into pixel art",
+      "Downsample a sprite to 60px and check its colour count",
+      "Convert this MIDI to NES sounds",
+      "Draw an editable Mermaid flowchart"
     ]
   },
   "support_tier": "community"

@@ -1,7 +1,7 @@
 ---
 name: moss-image-diagram-skill
 description: >-
-  用 MOSS-Image 生成带准确文字、版面可控的图：架构图、信息图、流程图、图卡、海报、插画题图、UI 示意。支持英文散文提示词与 JSON Layout（abs/xyxy 草稿编译为 abs_centralized/yxyx），本机 ComfyUI 出图并保存图片＋提示词＋可编辑草稿。Triggers: 架构图, 技术图, 信息图, 流程图, 海报, 插画, MOSS-Image 提示词, layout 提示词, 文字渲染, diagram, infographic, poster, illustration.
+  Generate finished diagrams and infographics with accurate text and controlled layout using MOSS-Image on a local ComfyUI: architecture diagrams, flowcharts, posters, illustrated data cards, UI mockups, and comparison charts. Supports English prose captions and JSON Layout (editable abs/xyxy drafts compiled to abs_centralized/yxyx), sweeps seeds, and saves PNG plus prompt/negative/draft. Triggers: diagram, infographic, architecture diagram, flowchart, poster, illustration, MOSS-Image prompt, layout prompt, text rendering, 架构图, 信息图, 流程图, 海报, 插画, MOSS-Image 提示词, layout 提示词.
 license: MIT
 author: pix
 activation: /moss-image-diagram-skill
@@ -12,14 +12,14 @@ metadata:
   last_reviewed: 2026-12-05
   review_interval_days: 90
   dependencies:
-    - url: http://192.168.1.8:8188
-      description: 默认本机 ComfyUI 地址；可由项目 .env 的 COMFYUI_URL 或 --server 覆盖，换机器不必改 skill
+    - url: http://127.0.0.1:8188
+      description: Default local ComfyUI address; override with COMFYUI_URL in the project .env or with --server. No skill edit needed when moving machines.
   schema_expectations:
-    - url: http://192.168.1.8:8188
+    - url: http://127.0.0.1:8188
       description: ComfyUI API /prompt, /history/{id}, /view, /system_stats
   permissions:
     network:
-      - 192.168.1.8:8188
+      - 127.0.0.1:8188
 provenance:
   maintainer: pix
   version: 0.3.0
@@ -30,37 +30,36 @@ provenance:
 
 # /moss-image-diagram-skill
 
-用 MOSS-Image 生成**带准确文字、版面可控的成品图**：架构图、信息图、海报、插画题图、UI 示意。
-与 `moss-image-asset-skill` 分工：那个负责把 PNG 变成像素素材（去背／降采样／量化），
-本 skill 只负责**生成成品图本身**，不做后处理。
+Generate **finished images with accurate text and a controlled layout** using MOSS-Image: architecture diagrams, infographics, posters, illustrated title cards, and UI mockups.
+Division of labour: `moss-image-asset-skill` turns PNGs into pixel assets (background removal, downsampling, quantization); this skill only **generates the finished image** and does no post-processing.
 
-## 什么时候进来
+## When to use
 
-- 要一张带准确文字的图：任意领域的说明图、信息图、海报、插画题图、UI 示意
-- 要写 MOSS-Image 长提示词或 JSON Layout 提示词
-- 要扫多个 seed，挑一张文字与箭头最正确的图
+- You need a diagram with accurate text: explanation graphics, infographics, posters, illustrated title cards, UI mockups in any domain
+- You need a long MOSS-Image prompt or a JSON Layout prompt
+- You want to sweep seeds and pick the image with the most correct text and arrows
 
-## 不要在这里做的事
+## Do not use it for
 
-- 去背／像素化／调色盘量化 → `moss-image-asset-skill`
-- 需要逐字精确、可编辑的矢量图 → Mermaid／Excalidraw／代码画图；生图只做示意
-- 提示词里写 `transparent background`（模型会画棋盘格）
+- Background removal, pixelation, palette quantization → `moss-image-asset-skill`
+- Literally exact, editable vector art → Mermaid / Excalidraw / code; generated images are illustrations only
+- `transparent background` in a prompt (the model draws a checkerboard)
 
-## 两条路线
+## Two routes
 
-| 路线 | 何时用 | 输入 | 优点 | 短板 |
+| Route | When | Input | Strength | Weakness |
 |---|---|---|---|---|
-| 散文 caption | 要视觉自然、箭头语义正确 | `--prompt prose.txt` | 图标／箭头更自然 | 位置靠描述，复现性弱 |
-| JSON Layout | 文字位置必须精确、要可编辑复用 | `--draft draft.json` | 文字与元素位置精准，草稿可改框重跑 | 箭头方向不可靠，需扫 seed |
+| Prose caption | Natural visuals, correct arrow semantics | `--prompt prose.txt` | Icons and arrows look more natural | Position relies on description; weaker reproducibility |
+| JSON Layout | Text positions must be exact and reusable | `--draft draft.json` | Exact text/element positions; editable draft can be rerun | Arrow direction unreliable; seed sweep needed |
 
-不确定时先用散文；要重排／改字／对齐网格再用 Layout。
+When unsure, start with prose; switch to Layout for reflow, text edits, or grid alignment.
 
-**复杂表格 / 图标 / 多文字块混排 → 直接用 JSON Layout，不要用散文。** 散文对密集小字极易写错（实测 `62.6 GiB` 被写成 `32.6/82.6`）；改成逐元素 Layout（每个单元格一个 `text` 项、每个图标/面板一个 `object` 项）后，规格表可 3/3 全对。草稿写 `abs`/`xyxy` + `width/height`（本机 1936×1088），用 `run_diagram.py --draft` 自动编译出图。示例：`assets/layouts/spec_table_layout.json`（30 项规格表，3/3 全对）、`assets/layouts/multi_table_layout.json`（85 项：3 张表 + KPI + 行图标 + 环图，3/3 数据全对）。
+**Dense tables / icons / multiple text blocks → use JSON Layout, not prose.** Prose reliably miswrites dense small text (measured `62.6 GiB` rendered as `32.6/82.6`). With per-element Layout (one `text` item per cell, one `object` item per icon/panel) a spec table reached 3/3 exact. Write the draft in `abs`/`xyxy` with `width`/`height` (the bundled workflow outputs 1936×1088); `run_diagram.py --draft` compiles and renders it. Examples: `assets/layouts/spec_table_layout.json` (30-item spec table, 3/3) and `assets/layouts/multi_table_layout.json` (85 items: three tables + KPIs + row icons + donut, 3/3).
 
-## 快速开始
+## Quick start
 
 ```bash
-S=<skill>/scripts        # 例：.agents/skills/moss-image-diagram-skill/scripts
+S=<skill>/scripts        # e.g. .agents/skills/moss-image-diagram-skill/scripts
 A=<skill>/assets
 
 python3 $S/run_diagram.py --draft $A/layouts/<draft>.json \
@@ -69,71 +68,66 @@ python3 $S/run_diagram.py --prompt <prose.txt> \
   --negative $A/negatives/hybrid.txt --outdir out --name fig --seeds 3
 ```
 
-产出：`<name>_s<seed>.png`、`<name>_prompt.txt`、`<name>_negative.txt`；
-Layout 路线额外产出 `<name>_draft.json`。`--dry-run` 只检查节点映射与提示词，不送任务。
+Outputs: `<name>_s<seed>.png`, `<name>_prompt.txt`, `<name>_negative.txt`; the Layout route also writes `<name>_draft.json`. `--dry-run` checks node mapping and prompts without submitting a job.
 
-## ComfyUI 地址配置
+## ComfyUI address
 
-优先级：`--server` > 项目 `.env` 的 `COMFYUI_URL` > 内置默认值。
-`.env` 查找：先 `--env-file`，再从当前目录向上找到第一个 `.env`（遇 `.git` 停止），最后 skill 根。
-只读 `COMFYUI_URL` 一个键；地址非法会报错，不静默回退。启动时打印实际来源。
+Priority: `--server` > `COMFYUI_URL` in the project `.env` > built-in default.
+`.env` lookup: `--env-file` first, then the first `.env` found walking up from the current directory (stopping at `.git`), then the skill root.
+Only the `COMFYUI_URL` key is read; an invalid address is an error, never a silent fallback. The effective source is printed at startup.
 
-## 提示词护栏（实测有效，保留）
+## Prompt guardrails (measured, keep them)
 
-1. **描述成品图长什么样**，不要写「请帮我做一张…」；英文散文最稳。
-2. **要显示的文字用引号原样写出**，保留大小写、标点与换行；换行用真实换行或 `\n`。
-3. **详细远胜简短**：短提示词明显劣于详细提示词；JSON Layout 最稳。
-4. **背景写死单一纯色** + `no checkerboard`；negative 加 `checkerboard, transparency pattern`。
-5. negative **不要放泛化的 `text`**，放 `text gibberish, misspelled words, random letters`，否则会否掉要的标签。
-6. 边长取 16 的倍数；草稿 `width/height` 必须匹配所选 workflow 的实际输出尺寸（见 `assets/workflows/`）。Step 参数用 workflow 默认即可，不必强加。
-7. **指代必须消歧**：写清是哪个卡片／区域的哪条边，箭头尖端落到具体边缘。
-8. **箭头长段不能删也不能拆**：删掉会让后面组件整块消失。
-9. 中文标签与代码字符串用引号原样写；**长中文段落（>100 字）在引号内插真实换行**（每行 12–18 字）。
-   竖版用 `assets/workflows/comfyui_25step_spectrum_portrait34.json`、宋体写 `traditional Chinese serif Songti`。
+1. **Describe what the finished image looks like**, not "please make me..."; English prose is the most reliable.
+2. **Write visible text verbatim inside quotes**, preserving case, punctuation, and line breaks; use real newlines or `\n`.
+3. **Detailed beats short**: short prompts are clearly worse; JSON Layout is the most reliable.
+4. **Pin the background to one solid colour** plus `no checkerboard`; add `checkerboard, transparency pattern` to the negative.
+5. **Do not put generic `text` in the negative**; use `text gibberish, misspelled words, random letters`, otherwise required labels get rejected.
+6. Side lengths must be multiples of 16; draft `width`/`height` must match the chosen workflow's real output size (see `assets/workflows/`). Leave step parameters at workflow defaults.
+7. **Disambiguate references**: say which card or region and which edge; put arrowheads on a specific edge.
+8. **Never delete or split a long arrow clause**: removing it makes later components disappear wholesale.
+9. Write Chinese labels and code strings verbatim in quotes; for **long Chinese passages (>100 characters) insert real line breaks inside the quotes** (12–18 characters per line).
+   For portrait images use `assets/workflows/comfyui_25step_spectrum_portrait34.json` and specify `traditional Chinese serif Songti`.
 
-## 插画题图（领域无关，可选模板）
+## Illustrated title cards (domain-agnostic optional template)
 
-有数据的文章要一张「插画 + 数据卡」题图时，用 `assets/prompts/illustrated_data_card.txt`：
-一个**可替换的脚手架**——占位符填文章主题与指标，配色只给建议值（暖纸底 + 深墨字 + 三色强调），
-版式与领域都可变。任何领域都套：硬件、生物、历史、家电、软件。
-默认**不加底部页脚带/署名条**，图片以内容收尾。
-Read `references/illustration-style.md` for the palette suggestions and illustration method.
+For a data-driven article needing an "illustration + data card" title image, use `assets/prompts/illustrated_data_card.txt`: a **replaceable scaffold** — fill the slots with the article's subject and metrics; the palette values are suggestions only (warm paper + dark ink + three accents). Layout and domain are both swappable: hardware, biology, history, appliances, software.
+No bottom footer or credit band by default; the image ends with its content.
+Read `references/illustration-style.md` for palette suggestions and illustration method.
 
-## 验收
+## Acceptance
 
-先跑轻量门禁（`check_diagram.py` 需 Pillow，用 ComfyUI 的 python）：
+Run the lightweight gate first (`check_diagram.py` needs Pillow; install it in the interpreter you use):
 
 ```bash
 python3 $S/check_diagram.py out/arch_s101.png
 python3 $S/check_diagram.py out/arch_s101.png --ocr-prompt out/prompt.txt
 ```
 
-`--ocr-prompt` 用 tesseract 校验引号内文字，默认只 WARN，`--strict` 才把缺字算失败。
-浅底误判时加 `--skip-background`。再人工看：文字拼写、箭头方向、元素关系；
-扫 3–4 个 seed 再挑（文字准确率高，箭头语义只有部分 seed 对）。
+`--ocr-prompt` uses tesseract to check quoted strings; by default it only WARNs, `--strict` makes missing text a failure. Add `--skip-background` for light-background false positives. Then inspect manually: spelling, arrow direction, element relationships; sweep 3–4 seeds before picking (text accuracy is high; arrow semantics only work in some seeds).
 
-## 参考
+## References
 
-Read these references as needed:
+Read these as needed:
 
-- Read `references/prompt-best-practices.md` for 官方规则与消融数据
-- Read `references/layout-format.md` for 草稿／编译格式与坐标换算
-- Read `references/negative-prompts.md` for negative 的实测差异
-- Read `references/diagram-types.md` for 各类图的实测写法
-- Read `references/illustration-style.md` for 插画×数据卡的配色建议与画法
-- `references/case-study-prometheus.md` 与 `references/evaluation-and-iteration.md` 是实测记录，按需查
+- Read `references/prompt-best-practices.md` for official rules and ablation data
+- Read `references/layout-format.md` for the draft/compiled formats and coordinate conversion
+- Read `references/negative-prompts.md` for measured differences between negative prompts
+- Read `references/diagram-types.md` for tested prompt skeletons by diagram type
+- Read `references/illustration-style.md` for illustration × data-card palette and method
+- `references/case-study-prometheus.md` and `references/evaluation-and-iteration.md` are experiment records; consult on demand
 
 ## Gotchas
 
-- 官方短 negative 在浅底图上会画出棋盘格；默认用 `assets/negatives/hybrid.txt`。
-- Layout 草稿是 `abs`/`xyxy` + `width/height`；编译后才是 `abs_centralized`/`yxyx`，不要手写中心坐标。
-- 官方编译器输出单行 JSON；重新格式化后再贴回可能破坏解析。
-- ComfyUI 模板的 `enable_prompt_enhancer` 会改写提示词并丢掉 layout；本机直连 `CLIPTextEncode`，无此问题。
-- 箭头方向是 Layout 的短板，`summary.caption` 只能改善不能保证。
-- 默认地址可在配置里改，由 `--server` 或 `.env` 覆盖；换机器不必改 skill。
-- `.env` 不要放进 skill 目录（工厂审计判为 high）；只读项目根的 `.env`。
-- `draw exactly one connector line` 之类约束收益很小；多余连线按人工修整。
-- prompt + seed 只复现构图，不复现像素；严格复现要记录服务器地址与 ComfyUI 版本。
-- OCR 对小字误判较多，默认 WARN，别当硬门禁用。
-- 浅色背景会被背景检查误判，用 `--skip-background`；导出封面用 `magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg`。
-- **散文路线**的经验值：单张约 ≤6 个面板较稳（这不是建模限制）；7+ 面板（实测三栏+表格）会漏轴刻度、丢数据点、堆叠比例画错——**这只针对散文提示词**。**JSON Layout 不受此限**：实测 30 项规格表、85 项（3 张表 + KPI + 行图标 + 环图）都 3/3 数据全对。Layout 的真实约束是画布边长 16 的倍数、bbox 不越界、文字能放进框、生成更慢；**没有固定项数上限**。密集仪表盘文案模板见 `pix-bbs-tech-article-skill/assets/prompts/dense_dashboard.txt`。
+- The official short negative draws checkerboards on light backgrounds; default to `assets/negatives/hybrid.txt`.
+- Drafts use `abs`/`xyxy` + `width`/`height`; only compiled prompts use `abs_centralized`/`yxyx`. Never hand-write centre coordinates.
+- The official compiler emits single-line JSON; reformatting before pasting back can break parsing.
+- ComfyUI templates may enable `enable_prompt_enhancer`, rewriting prompts and dropping layout; the bundled workflows connect `CLIPTextEncode` directly.
+- Arrow direction is Layout's weak point; `summary.caption` improves but does not guarantee it.
+- Read `scripts/config.py` to see the default address; run with `--server` or `.env` to override it; moving machines needs no skill edit.
+- Do not place a `.env` inside the skill directory (audits flag it as high); only read the project-root `.env`.
+- Constraints such as `draw exactly one connector line` add little; trim extra connectors by hand.
+- prompt + seed reproduce composition, not pixels; strict reproduction needs the server address and ComfyUI version.
+- OCR misreads small text; keep it as a warning, not a hard gate.
+- Light backgrounds trip the background check; use `--skip-background`. Export covers with `magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg`.
+- **Prose route** empirical limit: about ≤6 panels per image is stable (not a model limit); 7+ panels (e.g. three columns plus a table) lose axis ticks, data points, and stack proportions. **JSON Layout has no such limit**: a 30-item spec table and an 85-item dashboard (3 tables + KPIs + row icons + donut) were 3/3 correct. Layout's real constraints are multiples-of-16 canvas edges, in-bounds boxes, text fitting its box, and slower generation.

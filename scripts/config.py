@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from urllib.parse import urlsplit
 
-DEFAULT_SERVER = "http://192.168.1.8:8188"
+DEFAULT_SERVER = "http://127.0.0.1:8188"
 ENV_KEY = "COMFYUI_URL"
 
 

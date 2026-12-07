@@ -1,37 +1,37 @@
-# 案例：Prometheus 架构图
+# Case study: Prometheus architecture diagram
 
-完整探究记录见项目内 `prometheus/README.md`。本文件只留可被 agent 复用的结论。
+This file keeps only conclusions that an agent can reuse. The full experiment notes are not part of this skill package.
 
-## 实验矩阵
+## Experiment matrix
 
-| 实验 | 正向 | negative | 结果 |
+| Run | Positive | Negative | Result |
 |---|---|---|---|
-| A 散文（101–105） | 散文，按左→中→上→右→下描述组件与箭头，标签加引号，锁定色盘 | 长版（含棋盘格／错字排除） | 5/5 可用，背景干净、文字正确；箭头语义最好；s102 最佳 |
-| B 散文＋官方短 negative（203–204） | 同 A | official.txt | 两张都出现棋盘格背景 |
-| C Layout v1（201–202） | 官方编译器输出 | official.txt | 文字位置精准、背景干净；s201 把 `HTTP` 拼成 `HTTG`；容器下方留白多 |
-| D Layout v2（301–303） | 收紧框＋在 `summary.caption` 描述箭头 | hybrid.txt | 文字 3/3 正确、版面紧凑、箭头带箭头；告警箭头变双向、芯片到 Grafana 有杂线 |
+| A: prose (seeds 101–105) | Prose, components and arrows described left → centre → top → right → bottom, labels quoted, palette locked | Long version (excludes checkerboard and misspellings) | 5/5 usable, clean background, correct text; best arrow semantics; seed 102 was best |
+| B: prose + official short negative (203–204) | Same as A | `official.txt` | Both produced checkerboard backgrounds |
+| C: Layout v1 (201–202) | Official compiler output | `official.txt` | Exact text positions, clean background; seed 201 rendered `HTTP` as `HTTG`; too much empty space under containers |
+| D: Layout v2 (301–303) | Tighter boxes plus arrow description in `summary.caption` | `hybrid.txt` | Text 3/3 correct, tight layout, arrows with arrowheads; alert arrows became bidirectional and extra lines appeared from the chip to Grafana |
 
-## 结论
+## Conclusions
 
-- 要视觉自然、箭头语义正确 → 散文路线，成品 `architecture.png`。
-- 要文字位置精确、可编辑复用 → Layout 路线，成品 `architecture_layout.png`；草稿见 `assets/layouts/prometheus_layout_draft.json`。
-- 两条路线都要扫 3–5 个 seed 再挑：文字准确率很高，但箭头方向、图标语义只有部分 seed 正确。
+- Natural look and correct arrow semantics → prose route, best result `architecture.png`.
+- Exact text positions and editable reuse → Layout route, best result `architecture_layout.png`; see `assets/layouts/prometheus_layout_draft.json`.
+- Sweep 3–5 seeds on both routes: text accuracy is high, but arrow direction and icon semantics are only correct in some seeds.
 
-## 复现
+## Reproduction
 
 ```bash
 S=.agents/skills/moss-image-diagram-skill/scripts
 A=.agents/skills/moss-image-diagram-skill/assets
 
 python3 $S/run_diagram.py --draft $A/layouts/prometheus_layout_draft.json \
-  --outdir prometheus --name arch --seed 301 --seeds 3
+  --outdir out --name arch --seed 301 --seeds 3
 
-python3 $S/run_diagram.py --prompt prometheus/prompt.txt \
-  --outdir prometheus --name arch_prose --seed 101 --seeds 5
+python3 $S/run_diagram.py --prompt out/prose.txt \
+  --outdir out --name arch_prose --seed 101 --seeds 5
 ```
 
-## 本机参数
+## Model setup used in the experiment
 
 MOSS-Image-SFT `moss_image_sft_int8_convrot.safetensors` + `qwen3.5_9b_int8_convrot.safetensors`
-（type `moss_image`）+ `flux2-vae_small.safetensors`；SpectrumMOSS 25 步、CFG 2.5、
-`er_sde`/`simple`、1936×1088（16:9 2MP）。
+(type `moss_image`) + `flux2-vae_small.safetensors`; SpectrumMOSS 25 steps, CFG 2.5,
+`er_sde`/`simple`, 1936×1088 (16:9, 2MP).

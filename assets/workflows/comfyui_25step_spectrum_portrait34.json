@@ -121,7 +121,7 @@
   },
   "class_type": "CLIPTextEncode",
   "_meta": {
-   "title": "提示词",
+   "title": "Positive prompt",
    "cnr_id": "comfy-core",
    "ver": "0.41.0"
   }
@@ -136,7 +136,7 @@
   },
   "class_type": "CLIPTextEncode",
   "_meta": {
-   "title": "负面提示词",
+   "title": "Negative prompt",
    "cnr_id": "comfy-core",
    "ver": "0.41.0"
   }

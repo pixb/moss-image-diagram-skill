@@ -1,47 +1,45 @@
-# 插画 × 数据卡风格（领域无关）
+# Illustration × data card style (domain agnostic)
 
-给「有数据的文章」配题图时的**风格建议**，不是硬规则。模板：
-`assets/prompts/illustrated_data_card.txt`（脚手架，占位符由文章填充）。
+These are **style suggestions**, not hard rules, for title images on data-driven articles. Template: `assets/prompts/illustrated_data_card.txt` (a scaffold whose placeholders are filled by the article).
 
-## 配色建议（our house look，可换）
+## Palette suggestions (our house look; swappable)
 
-一套暖色、低饱和的纸感色板，深墨字 + 三色强调：
+A warm, low-saturation paper palette with dark ink and three accents:
 
-| 槽位 | 建议值 | 用途 |
+| Slot | Suggested value | Use |
 |---|---|---|
-| 主底 | `#FBF1C7` 米色 | 整张画布单一纯色 |
-| 次底 | `#F2E5BC` 浅米 | 卡片淡底 |
-| 中性 | `#D5C4A1` 柔棕 | 描边、卡片边框 |
-| 墨色 | `#282828` / `#3C3836` | 标题、正文 |
-| 强调一 | `#427B58` 森林绿 | 主指标 / 输入侧 / 主体物 |
-| 强调二 | `#D65D0E` 橙 | 次指标 / 输出侧 |
-| 强调三 | `#B57614` 琥珀 | kicker / 第三语义 |
+| Background | `#FBF1C7` cream | One solid colour across the whole canvas |
+| Card background | `#F2E5BC` light cream | Card fill |
+| Neutral | `#D5C4A1` soft brown | Outlines, card borders |
+| Ink | `#282828` / `#3C3836` | Titles, body text |
+| Accent 1 | `#427B58` forest green | Primary metric / input side / main subject |
+| Accent 2 | `#D65D0E` orange | Secondary metric / output side |
+| Accent 3 | `#B57614` amber | Kicker / third semantic group |
 
-- 这是**建议值**：换成任何领域、任何色板都行，保留「暖纸底 + 深墨字 + 少而准的强调色」的感觉即可。
-- 三色封顶：强调色最多三个，一色一义；浅底小字要够深。
-- 模板里的 `[BACKGROUND]`…`[ACCENT_3]` 是槽位，填你选的值。
+- These are **suggestions**: any domain or palette works; keep the feel of "warm paper + dark ink + few precise accents".
+- Three accents maximum, one colour one meaning; small text on light backgrounds must be dark enough.
+- `[BACKGROUND]` … `[ACCENT_3]` in the template are slots; fill them with your chosen values.
 
-## 插画画法（建议）
+## Illustration method (suggested)
 
-- **一个主体**：画文章主题的一个具体物件／场景 + 最多两个配件。
-  显卡、显微镜、桥、咖啡机、望远镜、齿轮、书本……不限领域；别写成「抽象科技感」。
-- **flat-vector**：硬边、无渐变、无 3D、无透视；深墨描边 + 米/棕填充 + 强调色点缀。
-- **叙事箭头（可选）**：讲「输入→输出」时，画一条粗箭头从左侧标注流进主体，
-  再画一小串方块从主体流出并标注；箭头落点写到具体边缘。
-- 领域替换：换 `[SUBJECT]`/`[FLOW LABEL]`/`[OUTPUT LABEL]` 即可，配色与版式随文章需要改。
-- 文字逐字核对：引号内标签出图后人工看；长中文段落按 SKILL.md 拆行。
+- **One subject**: one concrete object or scene for the article's topic plus at most two supporting parts.
+  A graphics card, microscope, bridge, coffee machine, telescope, gear or book — anything but "abstract tech".
+- **Flat-vector**: hard edges, no gradients, no 3D, no perspective; dark ink outline + cream/tan fills + accent details.
+- **Narrative arrow (optional)**: for an input→output story, draw one thick accent arrow labelled on its way into the subject, then a short trail of small accent squares leaving it, labelled on the way out. Put arrowheads on specific edges.
+- Swap the domain by replacing `[SUBJECT]`, `[FLOW LABEL]` and `[OUTPUT LABEL]`; palette and layout can change too.
+- Check every quoted label by eye after rendering; split long Chinese text as described in SKILL.md.
 
-## 版式骨架（建议，可增减卡片／改布局）
+## Layout skeleton (suggested; add/remove cards freely)
 
-1. 单一纯色背景 + 左侧细竖条。
-2. 左上大标题（深墨）+ 下一行等宽副标题（强调一）。
-3. 下部左侧插画、右侧数据卡（数量按文章指标定，两张只是常见值）。
-4. 数据卡带强调色顶条 + 大数字；卡下聚合说明。
-5. 底部**不加**任何页脚带/署名条，图片以内容收尾。
+1. Single solid background + a thin vertical bar on the left.
+2. Large dark title at top-left + monospace subtitle below it in accent 1.
+3. Lower two-thirds: illustration on the left, data cards on the right (two is a common count, not a rule).
+4. Data cards have an accent top strip and a large number; aggregate note underneath.
+5. **No bottom footer or credit band**; the image ends with its content.
 
-## 验收与导出
+## Acceptance and export
 
-- 门禁：`python3 scripts/check_diagram.py <png> --skip-background`（浅底误判时跳过）。
-- 人工：纯色底无棋盘、引号文字全对、箭头方向正确、扫 3–4 seed 再挑。
-- 导出封面：`magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg`（比例按目标平台改）。
-- 要结构精确／可复现走 JSON Layout；要插画感走散文模板。
+- Gate: `python3 scripts/check_diagram.py <png> --skip-background` (skip for light-background false positives).
+- Manual: no checkerboard on the solid background, all quoted text correct, arrow direction correct; sweep 3–4 seeds.
+- Export a cover: `magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg` (change the ratio for the target platform).
+- For structural precision and reproducibility use JSON Layout; for illustration feel use the prose template.

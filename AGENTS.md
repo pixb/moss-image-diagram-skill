@@ -1,20 +1,20 @@
 # AGENTS.md — moss-image-diagram-skill
 
-给 agent 的执行摘要，完整说明见 `SKILL.md`。
+Agent-facing summary. See `SKILL.md` for the full instructions.
 
-## 什么时候进来
+## When to use
 
-- 用 MOSS-Image 生成带准确文字的图：任意领域的说明图／信息图／海报／插画题图／UI 示意
-- 写 MOSS-Image 长提示词，或把可编辑 Layout 草稿编译成模型提示词
-- 已有 prompt/draft，送本机 ComfyUI 生图并保存成品与提示词
+- Generate diagrams with accurate text via MOSS-Image: explanation graphics, infographics, posters, illustrated title cards, UI mockups
+- Write long MOSS-Image prompts, or compile an editable Layout draft into a model prompt
+- Submit an existing prompt/draft to a local ComfyUI and save the image plus its prompt
 
-## 不要在这里做的事
+## Do not use it for
 
-- 去背／像素化／调色盘量化 → `moss-image-asset-skill`
-- 要逐字精确可编辑的矢量图 → Mermaid／Excalidraw／代码
-- 提示词写 `transparent background`
+- Background removal, pixelation, palette quantization → `moss-image-asset-skill`
+- Literally exact editable vector art → Mermaid / Excalidraw / code
+- `transparent background` in a prompt
 
-## 常用命令
+## Common commands
 
 ```bash
 S=<skill>/scripts
@@ -23,20 +23,20 @@ python3 $S/run_diagram.py --draft $A/layouts/<draft>.json --outdir out --name <n
 python3 $S/run_diagram.py --prompt <prose.txt> --outdir out --name <name> --seeds 3
 ```
 
-一条命令完成：编译／复制提示词 → 送 `comfy_run.py` → 下载 PNG → 保存 prompt/negative/draft 副本。
-先 `--dry-run` 确认节点映射，再正式生图。
+One command does: compile/copy prompt → submit via `comfy_run.py` → download PNG → save prompt/negative/draft copies.
+Run `--dry-run` first to confirm node mapping, then generate for real.
 
-## 决策
+## Decision rule
 
-- 视觉自然、箭头语义正确 → 散文路线
-- 文字位置精确、可改框复用 → Layout 路线
-- 两条路线都扫多个 seed 再挑。
+- Natural look and correct arrow semantics → prose route
+- Exact text positions and editable reuse → Layout route
+- Sweep multiple seeds on both routes before picking.
 
 ## Gotchas
 
-- negative 默认用 `assets/negatives/hybrid.txt`；官方短版会让浅底图出现棋盘格。
-- 草稿 `abs`/`xyxy` + `width/height`（16 的倍数，尺寸匹配所选 workflow），编译器输出 `abs_centralized`/`yxyx`。
-- 箭头方向不可完全依赖 Layout；需人工验收。
-- ComfyUI 直连 `CLIPTextEncode`，提示词原样传入；不要启用会改写 layout 的 prompt enhancer。
-- 地址优先级 `--server` > 项目 `.env` 的 `COMFYUI_URL` > `scripts/config.py` 默认值；启动打印实际来源。
-- 浅底误判用 `--skip-background`；导出封面用 Lanczos 缩放到目标比例，别直接拉伸。
+- Default to `assets/negatives/hybrid.txt`; the official short negative produces checkerboards on light backgrounds.
+- Drafts use `abs`/`xyxy` + `width`/`height` (multiples of 16, matching the chosen workflow); the compiler emits `abs_centralized`/`yxyx`.
+- Never fully trust arrow direction from Layout; inspect it manually.
+- Bundled workflows connect `CLIPTextEncode` directly; do not enable a prompt enhancer that rewrites layout.
+- Address priority: `--server` > project `.env` `COMFYUI_URL` > default in `scripts/config.py`; the effective source is printed.
+- Light backgrounds trip the background check; use `--skip-background`. Export covers with Lanczos scaling, never a direct stretch.

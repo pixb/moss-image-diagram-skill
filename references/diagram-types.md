@@ -1,40 +1,39 @@
-# 图类型速查
+# Diagram type quick reference
 
-从 `prometheus/tests/types/` 的 12 张实测图总结。可直接复制
-`assets/prompts/` 下的模板再改主题。
+Summarised from 12 comparison renders in the original experiment set. Copy a template from `assets/prompts/` and swap the subject.
 
-## 已验证类型
+## Verified types
 
-| 类型 | 模板 | 命中 | 关键点 |
+| Type | Template | Hits | Key points |
 |---|---|---|---|
-| 架构图 | `prometheus_architecture.txt` | 3/4 | 组件关系长段不能删；指代要消歧 |
-| 时序图 | `sequence_diagram.txt` | 3/3 | 逐条写 `from X to Y carries "..."`，lifeline + 时间标记 |
-| 甘特图 | `gantt_chart.txt` | 3/3 | 时间轴刻度 + 任务列 + `bar from MONTH to MONTH` |
-| 比较图卡 | `comparison_cards.txt` | 3/3 | 等宽卡片 + accent strip + 图标 + 标题 + 描述 |
-| 流程图 | `flowchart.txt` | 3/3 | 形状种类 + `yes`/`no` 分支箭头落点 |
-| 分层架构图 | `layered_architecture.txt` | 3/3 | `five horizontal bands + colored label box on the far left`，每个盒子逐条点名；2MP 画布 |
+| Architecture | `prometheus_architecture.txt` | 3/4 | Keep the long component-relationship clause; disambiguate references |
+| Sequence diagram | `sequence_diagram.txt` | 3/3 | Write each `from X to Y carries "..."`; lifelines + time markers |
+| Gantt chart | `gantt_chart.txt` | 3/3 | Time-axis ticks + task columns + `bar from MONTH to MONTH` |
+| Comparison cards | `comparison_cards.txt` | 3/3 | Equal-width cards + accent strip + icon + title + description |
+| Flowchart | `flowchart.txt` | 3/3 | Shape types + `yes`/`no` branch arrowheads |
+| Layered architecture | `layered_architecture.txt` | 3/3 | `five horizontal bands + colored label box on the far left`, name each box; 2MP canvas |
 
-## 通用骨架
+## Generic skeleton
 
-每段提示词都按这个顺序写，命中率最高：
+Write every prompt in this order for the best hit rate:
 
-1. **成品描述**：`A finished flat-vector <type>, 16:9 landscape, modern minimal style, crisp hard edges.`
-2. **背景**：`One single flat solid light-grey-blue field #F4F6F8 fills the entire canvas...`
-3. **标题**：`At the top, the exact title "..." in large dark slate-blue sans-serif.`
-4. **主体**：按空间顺序逐块写，每个文字用引号包住。
-5. **关系**：逐条写箭头 `from X to Y`，并写 `arrowhead touching the ... edge of the target shape`。
-6. **色盘**：`Strict palette only: ...`
-7. **排除**：`no gradients, no soft shadows, no 3D rendering, no perspective, no watermark.`
+1. **Finished image**: `A finished flat-vector <type>, 16:9 landscape, modern minimal style, crisp hard edges.`
+2. **Background**: `One single flat solid light-grey-blue field #F4F6F8 fills the entire canvas...`
+3. **Title**: `At the top, the exact title "..." in large dark slate-blue sans-serif.`
+4. **Subject**: describe block by block in spatial order; quote every visible string.
+5. **Relationships**: write each arrow `from X to Y` and `arrowhead touching the ... edge of the target shape`.
+6. **Palette**: `Strict palette only: ...`
+7. **Exclusions**: `no gradients, no soft shadows, no 3D rendering, no perspective, no watermark.`
 
-## 按需选择
+## Choosing a route
 
-- 要**视觉自然、箭头语义正确** → 散文路线（默认）。
-- 要**文字位置精确、可编辑复用** → JSON Layout 路线。
-- 要**渐变封面** → 用品牌渐变正向句，跳过 `check_diagram.py` 的纯色背景检查。
-- 要**严格换行** → 把真实换行放进引号里的字符串；不要只在引号外下指令。
+- **Natural look and correct arrow semantics** → prose route (default).
+- **Exact text positions and editable reuse** → JSON Layout route.
+- **Gradient cover** → use a positive gradient sentence and skip `check_diagram.py`'s solid-background check.
+- **Strict line breaks** → put real newlines inside the quoted string, not instructions outside it.
 
-## 仍需人工确认
+## Still needs human inspection
 
-- 箭头方向与多余连线（时序图尤其明显）
-- 数量类细节（甘特图里程碑数量）
-- 小字（工具栏、微型标签）可能乱码
+- Arrow direction and extra connectors (especially in sequence diagrams)
+- Count-based details (number of Gantt milestones)
+- Small text (toolbars, micro-labels) may be garbled

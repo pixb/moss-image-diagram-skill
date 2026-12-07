@@ -1,3 +1,4 @@
+"""Lightweight gate for generated diagrams: size, solid background, optional OCR labels."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +11,7 @@ from pathlib import Path
 try:
     from PIL import Image
 except ImportError:
-    raise SystemExit("需要 Pillow；请用 ComfyUI 的 python 执行：/home/pix/work/ComfyUI/.venv/bin/python")
+    raise SystemExit("Pillow is required; run this with a Python interpreter that has Pillow installed")
 
 
 def corner_colors(image: Image.Image) -> list[tuple[int, ...]]:
@@ -70,66 +71,66 @@ def run_ocr(image: Path, tessdata: Path, langs: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="技术图轻量门禁：尺寸、纯色背景、可选 OCR 标签")
-    parser.add_argument("image", help="要检查的 PNG")
+    parser = argparse.ArgumentParser(description="Lightweight gate: size, solid background, optional OCR labels")
+    parser.add_argument("image", help="PNG to inspect")
     parser.add_argument("--width", type=int, default=1936)
     parser.add_argument("--height", type=int, default=1088)
     parser.add_argument("--tolerance", type=int, default=12)
-    parser.add_argument("--skip-background", action="store_true", help="渐变封面跳过纯色背景检查")
-    parser.add_argument("--ocr-prompt", help="提示词文件；抽取其中引号内文字做 OCR 校验")
+    parser.add_argument("--skip-background", action="store_true", help="Skip the solid-background check for gradient covers")
+    parser.add_argument("--ocr-prompt", help="Prompt file; quoted strings are checked with OCR")
     parser.add_argument("--tessdata", default=str(Path.home() / ".local/share/tessdata"))
     parser.add_argument("--langs", default="eng+chi_sim")
-    parser.add_argument("--strict", action="store_true", help="OCR 缺字也算失败")
+    parser.add_argument("--strict", action="store_true", help="Treat missing OCR labels as failures")
     args = parser.parse_args()
 
     path = Path(args.image)
     if not path.is_file():
-        raise SystemExit(f"找不到图片：{path}")
+        raise SystemExit(f"image not found: {path}")
     image = Image.open(path).convert("RGB")
     issues: list[str] = []
 
     if image.size != (args.width, args.height):
-        issues.append(f"尺寸 {image.size[0]}x{image.size[1]}，期望 {args.width}x{args.height}")
+        issues.append(f"size {image.size[0]}x{image.size[1]}, expected {args.width}x{args.height}")
     if image.size[0] % 16 or image.size[1] % 16:
-        issues.append("边长不是 16 的倍数")
+        issues.append("side lengths are not multiples of 16")
 
     if not args.skip_background:
         corners = corner_colors(image)
         delta = max_channel_delta(corners)
         if delta > args.tolerance:
-            issues.append(f"四角色差 {delta} > {args.tolerance}：疑似棋盘格或非纯色背景")
+            issues.append(f"corner colour delta {delta} > {args.tolerance}: possible checkerboard or non-solid background")
         outliers, total = edge_outliers(image, corners[0], args.tolerance)
         if outliers > 2:
-            issues.append(f"上下边缘有 {outliers}/{total} 个采样点偏离基准色：疑似棋盘格背景")
+            issues.append(f"{outliers}/{total} top/bottom edge samples deviate from the base colour: possible checkerboard")
         print(
             f"[check] {path.name} {image.size[0]}x{image.size[1]} "
-            f"四角色差 {delta} 边缘偏离 {outliers}/{total}"
+            f"corner delta {delta}, edge deviations {outliers}/{total}"
         )
     else:
-        print(f"[check] {path.name} {image.size[0]}x{image.size[1]} 背景检查已跳过")
+        print(f"[check] {path.name} {image.size[0]}x{image.size[1]} background check skipped")
 
     if args.ocr_prompt:
         source = Path(args.ocr_prompt)
         if not source.is_file():
-            raise SystemExit(f"找不到提示词：{source}")
+            raise SystemExit(f"prompt file not found: {source}")
         labels = extract_quoted(source.read_text(encoding="utf-8"))
         try:
             ocr = normalize(run_ocr(path, Path(args.tessdata), args.langs))
         except (OSError, RuntimeError) as error:
-            issues.append(f"OCR 不可用：{error}")
+            issues.append(f"OCR unavailable: {error}")
             ocr = ""
         missing = [label for label in labels if normalize(label) not in ocr]
-        print(f"[ocr] 标签 {len(labels)} 个，命中 {len(labels) - len(missing)}，缺失 {len(missing)}")
+        print(f"[ocr] {len(labels)} labels, {len(labels) - len(missing)} found, {len(missing)} missing")
         for label in missing:
-            print(f"  {'FAIL' if args.strict else 'WARN'} 标签未识别：{label[:60]}")
+            print(f"  {'FAIL' if args.strict else 'WARN'} label not recognised: {label[:60]}")
         if args.strict and missing:
-            issues.append(f"OCR 缺失 {len(missing)} 个标签")
+            issues.append(f"OCR missing {len(missing)} labels")
 
     if issues:
         for issue in issues:
             print(f"  FAIL {issue}")
         return 1
-    print("  门禁通过（箭头与多余连线仍需人工验收）")
+    print("  gate passed (arrow direction and extra connectors still need manual inspection)")
     return 0
 
 

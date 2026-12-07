@@ -26,24 +26,24 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(resolve_server(start=self.root), (DEFAULT_SERVER, "default"))
 
     def test_env_overrides_default(self) -> None:
-        path = self.env(f"# comment\n{ENV_KEY}=http://192.168.1.9:8188\nOTHER=x\n")
+        path = self.env(f"# comment\n{ENV_KEY}=http://192.0.2.9:8188\nOTHER=x\n")
         self.assertEqual(
             resolve_server(env_file=path, start=self.root),
-            ("http://192.168.1.9:8188", f"env:{path}"),
+            ("http://192.0.2.9:8188", f"env:{path}"),
         )
 
     def test_cli_overrides_env(self) -> None:
-        path = self.env(f'{ENV_KEY}="http://192.168.1.9:8188"\n')
+        path = self.env(f'{ENV_KEY}="http://192.0.2.9:8188"\n')
         self.assertEqual(
             resolve_server(cli="http://127.0.0.1:8188/", env_file=path, start=self.root),
             ("http://127.0.0.1:8188", "cli"),
         )
 
     def test_export_and_inline_comment(self) -> None:
-        path = self.env(f"export {ENV_KEY} = 'http://10.0.0.5:8188' # local\n")
+        path = self.env(f"export {ENV_KEY} = 'http://198.51.100.5:8188' # local\n")
         self.assertEqual(
             resolve_server(env_file=path, start=self.root)[0],
-            "http://10.0.0.5:8188",
+            "http://198.51.100.5:8188",
         )
 
     def test_env_without_key_falls_back(self) -> None:
@@ -60,7 +60,7 @@ class ConfigTests(unittest.TestCase):
         child = parent / "child"
         child.mkdir(parents=True)
         (child / ".git").mkdir()
-        (parent / ".env").write_text(f"{ENV_KEY}=http://1.2.3.4:8188\n", encoding="utf-8")
+        (parent / ".env").write_text(f"{ENV_KEY}=http://203.0.113.4:8188\n", encoding="utf-8")
         self.assertIsNone(find_env_file(child))
 
     def test_missing_env_file_raises(self) -> None:

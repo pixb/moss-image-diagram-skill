@@ -1,34 +1,34 @@
 # moss-image-diagram-skill
 
-用 MOSS-Image 生成带准确文字的技术图／架构图／信息图，保存 PNG＋提示词＋可编辑 Layout 草稿。
-与 `moss-image-asset-skill` 分工：那个做像素素材后处理，这个做成品图生成。
+Generate finished technical diagrams, architecture diagrams and infographics with accurate text and controlled layout using MOSS-Image. Saves the PNG together with its prompt, negative prompt and editable Layout draft.
+Division of labour: `moss-image-asset-skill` handles pixel-asset post-processing; this skill generates finished images.
 
-## 安装
+## Install
 
 ```bash
-git clone ssh://git@192.168.1.3:2222/pix/moss-image-diagram-skill.git \
+git clone https://github.com/pixb/moss-image-diagram-skill.git \
   .agents/skills/moss-image-diagram-skill
 ```
 
-或作为既有项目的 submodule：
+Or as a submodule of an existing project:
 
 ```bash
-git submodule add ssh://git@192.168.1.3:2222/pix/moss-image-diagram-skill.git \
+git submodule add https://github.com/pixb/moss-image-diagram-skill.git \
   .agents/skills/moss-image-diagram-skill
 ```
 
-## 依赖
+## Requirements
 
-- ComfyUI 默认 `http://192.168.1.8:8188`，已加载 MOSS-Image-SFT、Qwen3.5-9B（type `moss_image`）、Flux2-VAE。
-  项目根目录 `.env` 可写 `COMFYUI_URL=http://...:8188` 覆盖；显式 `--server` 优先级最高。
-- 自带 `assets/workflows/comfyui_25step_spectrum.json`（25 步 / CFG 2.5 / er_sde / Spectrum 加速）。
-- Python 3.10+；生图链路只依赖标准库，`compile_prompt.py` 来自 OpenMOSS 官方 prompt-enhancer。
-  `check_diagram.py` 需要 Pillow，可用 ComfyUI 的 venv python 执行；
-  `--ocr-prompt` 另需 tesseract 与 `eng+chi_sim` 训练数据（放在 `~/.local/share/tessdata`）。
+- A ComfyUI server with MOSS-Image-SFT, Qwen3.5-9B (type `moss_image`) and Flux2-VAE loaded. Default address: `http://127.0.0.1:8188`.
+  Override with `COMFYUI_URL=http://host:8188` in the project-root `.env`; an explicit `--server` wins over both.
+- Bundled workflow: `assets/workflows/comfyui_25step_spectrum.json` (25 steps / CFG 2.5 / er_sde / Spectrum acceleration).
+- Python 3.10+; the generation path uses only the standard library. `compile_prompt.py` comes from the official OpenMOSS prompt-enhancer.
+  `check_diagram.py` needs Pillow; run it with an interpreter that has Pillow installed.
+  `--ocr-prompt` additionally needs tesseract with `eng+chi_sim` training data (for example in `~/.local/share/tessdata`).
 
-## 用法
+## Usage
 
-详见 `SKILL.md`。最常用：
+See `SKILL.md`. Most common:
 
 ```bash
 S=.agents/skills/moss-image-diagram-skill/scripts
@@ -41,20 +41,24 @@ python3 $S/run_diagram.py --prompt out/prose.txt \
   --outdir out --name arch_prose --seed 201 --seeds 3
 ```
 
-## 目录
+## Layout
 
 ```
 scripts/
-  run_diagram.py      一条命令：编译提示词 → 生图 → 保存产物
-  compile_prompt.py   官方 Layout 编译器（草稿 → 模型提示词）
-  comfy_run.py        ComfyUI 提交／轮询／下载
-  config.py           ComfyUI 地址解析（--server > .env > 默认）
-  check_diagram.py    轻量门禁：尺寸／纯色背景（需 Pillow）
-  tests/              地址解析单元测试
+  run_diagram.py       one command: compile prompt -> generate -> save outputs
+  compile_prompt.py    official Layout compiler (draft -> model prompt)
+  comfy_run.py         ComfyUI submit / poll / download
+  config.py            ComfyUI address resolution (--server > .env > default)
+  check_diagram.py     lightweight gate: size / solid background (needs Pillow)
+  tests/               address-resolution unit tests
 assets/
-  workflows/          25 步 Spectrum 工作流（横版 + 2:3 竖版）
-  layouts/            Prometheus Layout 草稿示例
-  prompts/            已验证模板：架构图／时序图／甘特图／图卡／流程图
-  negatives/          official.txt / hybrid.txt
-references/           提示词规则、Layout 格式、negative 实测、案例与迭代结论
+  workflows/           25-step Spectrum workflows (landscape + portrait)
+  layouts/             Prometheus Layout draft example
+  prompts/             verified templates: architecture / sequence / Gantt / cards / flowcharts
+  negatives/           official.txt / hybrid.txt
+references/            prompt rules, Layout format, negative tests, case study and iteration notes
 ```
+
+## License
+
+MIT

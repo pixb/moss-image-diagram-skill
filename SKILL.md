@@ -56,6 +56,10 @@ When unsure, start with prose; switch to Layout for reflow, text edits, or grid 
 
 **Dense tables / icons / multiple text blocks → use JSON Layout, not prose.** Prose reliably miswrites dense small text (measured `62.6 GiB` rendered as `32.6/82.6`). With per-element Layout (one `text` item per cell, one `object` item per icon/panel) a spec table reached 3/3 exact. Write the draft in `abs`/`xyxy` with `width`/`height` (the bundled workflow outputs 1936×1088); `run_diagram.py --draft` compiles and renders it. Examples: `assets/layouts/spec_table_layout.json` (30-item spec table, 3/3) and `assets/layouts/multi_table_layout.json` (85 items: three tables + KPIs + row icons + donut, 3/3).
 
+## Small icons by default
+
+Every finished figure should carry 1–3 small flat-vector icons as visual anchors: one on the cover/illustration, one per KPI tile, and up to three on chart panels. Icons are decoration only — no letters, no digits, no brand logo inside them; keep them out of dense spec tables and away from numeric axes. In a prose prompt, name each icon and where it sits; in a JSON Layout draft, give each icon its own `object` item with a `caption` describing its shape and position, not just a mention in `summary`. During a seed sweep, reject a seed that drops an icon just as you would one that corrupts a digit.
+
 ## Quick start
 
 ```bash

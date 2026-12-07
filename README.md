@@ -1,7 +1,41 @@
 # moss-image-diagram-skill
 
+![License: MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)
+![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue.svg?style=flat-square)
+![Backend](https://img.shields.io/badge/backend-ComfyUI-005F73.svg?style=flat-square)
+![Model](https://img.shields.io/badge/model-MOSS--Image-427B58.svg?style=flat-square)
+![Routes](https://img.shields.io/badge/routes-prose%20%2B%20JSON%20Layout-427B58.svg?style=flat-square)
+
 Generate finished technical diagrams, architecture diagrams and infographics with accurate text and controlled layout using MOSS-Image. Saves the PNG together with its prompt, negative prompt and editable Layout draft.
 Division of labour: `moss-image-asset-skill` handles pixel-asset post-processing; this skill generates finished images.
+
+## Examples
+
+All images below were generated locally with this skill and the bundled ComfyUI workflow.
+
+### Prose route — pipeline diagram
+
+![Prose route example: five-stage local image pipeline](assets/examples/pipeline.jpg)
+
+Prose keeps icons and arrow semantics natural. Quote every visible label and point arrowheads at a named edge; keep the long arrow clause intact.
+
+### Prose route — illustrated data card cover
+
+![Illustrated cover example: laptop illustration with two data cards](assets/examples/cover.jpg)
+
+Fill `assets/prompts/illustrated_data_card.txt` with one concrete subject and two metrics. Sweep seeds until every quoted number is correct.
+
+### Route comparison figure
+
+![Route comparison: prose caption versus JSON Layout](assets/examples/route-comparison.jpg)
+
+Prose may corrupt dense small text (the crossed-out `32.6 GiB`); JSON Layout places each cell in its own box and rendered `62.6 GiB` correctly in all three seeds.
+
+### JSON Layout route — 85-item multi-table dashboard
+
+![JSON Layout example: three tables, KPI row, row icons and a donut chart](assets/examples/layout-dashboard.jpg)
+
+One `text` item per cell, one `object` item per icon; draft in `abs`/`xyxy`, compile to `abs_centralized`/`yxyx`. See `assets/layouts/multi_table_layout.json`.
 
 ## Install
 
@@ -41,6 +75,11 @@ python3 $S/run_diagram.py --prompt out/prose.txt \
   --outdir out --name arch_prose --seed 201 --seeds 3
 ```
 
+## Upstream projects
+
+- [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) — the OpenMOSS image model and official prompt-enhancer / Layout specification used by this skill.
+- [ComfyUI](https://github.com/Comfy-Org/ComfyUI) — the local generation backend; this skill submits API-format workflows to it.
+
 ## Layout
 
 ```
@@ -56,6 +95,7 @@ assets/
   layouts/             Prometheus Layout draft example
   prompts/             verified templates: architecture / sequence / Gantt / cards / flowcharts
   negatives/           official.txt / hybrid.txt
+  examples/            README example images
 references/            prompt rules, Layout format, negative tests, case study and iteration notes
 ```
 

@@ -120,6 +120,7 @@ Read these as needed:
 - Read `references/diagram-types.md` for tested prompt skeletons by diagram type
 - Read `references/illustration-style.md` for illustration × data-card palette and method
 - `references/case-study-prometheus.md` and `references/evaluation-and-iteration.md` are experiment records; consult on demand
+- Read `references/multi-panel-charts.md` before building any multi-chart dashboard: verified rules for item grouping, appearance-only captions, `with no other text`, 4-row/2-or-4-column panels, and splitting multi-series lines into single-series panels (3/3 stable single-generation dashboards)
 
 ## Gotchas
 

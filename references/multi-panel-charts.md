@@ -56,6 +56,34 @@ with all rules below applied. Final artifact: `figs/chartlab_split_final.jpg`.
    on the corrected line chart, with occasional faint vertical banding. Prefer
    the fast workflow and sweep 3 seeds.
 
+8. **Add three decorative structure objects copied from a cloud-model dashboard.**
+   Tested by restyling the 138-item `chart8_layout.json` into a 157-item enhanced
+   draft (`assets/layouts/chart8_enhanced_layout.json`); seed 1502 kept every digit
+   correct while all three details rendered cleanly. These are cheap, low-risk
+   objects because they describe appearance only and sit behind/inside existing
+   shapes:
+   - **Panel border**: change the panel caption from `A light cream rounded panel`
+     to `A light cream rounded panel with a thin dark charcoal border`. Gives the
+     grid a crisp outline without shifting any text.
+   - **KPI card frame**: add one `object` item per KPI tile —
+     `A light cream rounded card with a thin dark charcoal border` with a bbox
+     wrapping the tile's icon + text. Emit it BEFORE the tile's icon and text
+     (objects-first grouping, rule 1).
+   - **Bar highlight line**: add one `object` item inside every bar —
+     `A thin cream highlight line inside the bar`. For horizontal bars place a
+     slim horizontal strip near the top edge; for vertical bars a slim vertical
+     strip near the left edge. Clamp short bars: `x2 = max(end, x1 + 6)` so the
+     bbox never collapses to zero width (llama.cpp / 1172 did on first attempt).
+
+9. **Donut: caption it as a closed ring, and drop the `lookups` label.**
+   `A ... donut ring with one small tan gap` makes MOSS punch a visible hole in
+   the ring on every seed. Caption it `A fully closed donut ring, <colour> with a
+   small <neutral> segment` instead; the hit/miss split still reads correctly.
+   Also remove the redundant `lookups` text item under the donut: it was the
+   single biggest source of ghost labels (`lookups lookups`, `lA0I/7T0`, random
+   numbers) across all 12 light/dark variants. Dropping it made 12/12 variants
+   clean. Keep only the centre number and the fraction line.
+
 ## Capability summary (measured)
 
 | Element | Method | Correctness |

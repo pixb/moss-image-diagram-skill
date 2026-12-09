@@ -12,6 +12,7 @@ Summarised from 12 comparison renders in the original experiment set. Copy a tem
 | Comparison cards | `comparison_cards.txt` | 3/3 | Equal-width cards + accent strip + icon + title + description |
 | Flowchart | `flowchart.txt` | 3/3 | Shape types + `yes`/`no` branch arrowheads |
 | Layered architecture | `layered_architecture.txt` | 3/3 | `five horizontal bands + colored label box on the far left`, name each box; 2MP canvas |
+| Stylized thumbnail | `stylized_thumbnail.txt` | 6/6 | Few large labels + product icons; quote every string, describe the background spatially, `--skip-background` in the gate |
 
 ## Generic skeleton
 
@@ -30,6 +31,7 @@ Write every prompt in this order for the best hit rate:
 - **Natural look and correct arrow semantics** → prose route (default).
 - **Exact text positions and editable reuse** → JSON Layout route.
 - **Gradient cover** → use a positive gradient sentence and skip `check_diagram.py`'s solid-background check.
+- **Imitate a cover / big-headline thumbnail with only a few short labels** → prose with `stylized_thumbnail.txt`; 6/6 seeds kept all 4 labels including Chinese. Layout is unnecessary here.
 - **Strict line breaks** → put real newlines inside the quoted string, not instructions outside it.
 
 ## Still needs human inspection

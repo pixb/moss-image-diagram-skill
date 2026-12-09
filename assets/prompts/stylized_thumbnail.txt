@@ -1,0 +1,17 @@
+A finished 16:9 landscape tech-video thumbnail poster, bold playful cartoon style with thick black outlines, glossy gradients and soft drop shadows, crisp hard edges, bright and cheerful.
+
+Background fills the entire canvas corner to corner: a [BACKGROUND_COLOUR] field with wide flowing ribbon waves in [WAVE_COLOURS] sweeping diagonally from lower-left to upper-right, thin [ACCENT_COLOUR] curved swoosh lines arcing behind the title, and fine halftone dot patterns in two opposite corners, no checkerboard, no transparency pattern, no scenery.
+
+Near the top center-left sits [ICON_A — one concrete object, e.g. a compact silver mini desktop computer with a dark circular power button and a row of ports on its side], tilted slightly. Near the top center-right sits [ICON_B — one concrete object, e.g. a black graphics card with two cooling fans and a green logo sticker], tilted slightly, with two short [ACCENT_COLOUR] comic spark strokes radiating above it.
+
+Dominating the center, the exact headline text "[HEADLINE]" in huge chunky rounded bubbly 3D cartoon letters, a [HEADLINE_GRADIENT] vertical gradient fill, thick white inner outline and thick black outer outline, a distinct soft [SHADOW_COLOUR] drop shadow offset down-right, the letters arched slightly upward and occupying about two thirds of the canvas width.
+
+Directly beneath the headline, a jagged hand-painted layered [BANNER_GRADIENT] brush-stroke banner with rough torn edges carries the exact text "[BANNER_TEXT]" in large bold white characters with thick black outlines.
+
+At the bottom, two small side-by-side rounded pill badges resting on the brush stroke: the left pill filled with a [PILL_A_GRADIENT] gradient carries the exact text "[PILL_A_TEXT]" in white bold letters; the right pill filled with a [PILL_B_GRADIENT] gradient carries the exact text "[PILL_B_TEXT]" in white bold letters. Both pills have thick white outlines and thin black inner outlines.
+
+Small decorative [ACCENT_COLOUR] five-pointed stars and short comic motion-line sparks are scattered near the upper-left, upper-right and lower-left corners.
+
+All labels must be written exactly as quoted. No other text, no watermark.
+
+Every [BRACKETED] slot is yours to fill. Verified on a 4-label thumbnail (one English headline, one Chinese banner, two Latin pills): 6/6 seeds rendered every label correctly with this level of detail. Keep the visual description concrete and spatial; write labels only inside straight double quotes, never as instructions outside them. For a gradient/patterned background add `--skip-background` to `check_diagram.py`. Sweep 3 seeds and pick on composition, not text.

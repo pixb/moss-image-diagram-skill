@@ -1,15 +1,15 @@
 ---
 name: moss-image-diagram-skill
 description: >-
-  Generate finished diagrams and infographics with accurate text and controlled layout using MOSS-Image on a local ComfyUI: architecture diagrams, flowcharts, posters, illustrated data cards, UI mockups, and comparison charts. Supports English prose captions and JSON Layout (editable abs/xyxy drafts compiled to abs_centralized/yxyx), sweeps seeds, and saves PNG plus prompt/negative/draft. Triggers: diagram, infographic, architecture diagram, flowchart, poster, illustration, MOSS-Image prompt, layout prompt, text rendering, 架构图, 信息图, 流程图, 海报, 插画, MOSS-Image 提示词, layout 提示词.
+  Generate finished diagrams and infographics with accurate text and controlled layout using MOSS-Image on a local ComfyUI: architecture diagrams, flowcharts, posters, illustrated data cards, UI mockups, comparison charts, and stylized video thumbnails. Also imitates an existing cover image from a written description. Supports English prose captions and JSON Layout (editable abs/xyxy drafts compiled to abs_centralized/yxyx), sweeps seeds, and saves PNG plus prompt/negative/draft. Triggers: diagram, infographic, architecture diagram, flowchart, poster, illustration, thumbnail, cover, imitate image, MOSS-Image prompt, layout prompt, text rendering, 架构图, 信息图, 流程图, 海报, 插画, 封面, 缩略图, 模仿生图, MOSS-Image 提示词, layout 提示词.
 license: MIT
 author: pix
 activation: /moss-image-diagram-skill
 metadata:
   author: pix
-  version: 0.3.0
+  version: 0.4.0
   created: 2026-11-27
-  last_reviewed: 2026-12-05
+  last_reviewed: 2026-12-09
   review_interval_days: 90
   dependencies:
     - url: http://127.0.0.1:8188
@@ -22,7 +22,7 @@ metadata:
       - 127.0.0.1:8188
 provenance:
   maintainer: pix
-  version: 0.3.0
+  version: 0.4.0
   created: 2026-11-27
   source_references:
     - https://github.com/OpenMOSS/MOSS-Image
@@ -36,6 +36,7 @@ Division of labour: `moss-image-asset-skill` turns PNGs into pixel assets (backg
 ## When to use
 
 - You need a diagram with accurate text: explanation graphics, infographics, posters, illustrated title cards, UI mockups in any domain
+- You want to imitate an existing image (e.g. a video thumbnail) by describing its layout, text and style in prose
 - You need a long MOSS-Image prompt or a JSON Layout prompt
 - You want to sweep seeds and pick the image with the most correct text and arrows
 
@@ -53,6 +54,8 @@ Division of labour: `moss-image-asset-skill` turns PNGs into pixel assets (backg
 | JSON Layout | Text positions must be exact and reusable | `--draft draft.json` | Exact text/element positions; editable draft can be rerun | Arrow direction unreliable; seed sweep needed |
 
 When unsure, start with prose; switch to Layout for reflow, text edits, or grid alignment.
+
+**Few text blocks with large display type → prose is reliable too.** A stylized thumbnail with 4 short labels (English headline + Chinese banner + two Latin pills) rendered all 4 labels correctly on 6/6 seeds across two sweeps; glossy gradients, outlines and brush strokes are easier to describe than to pin with Layout. The "dense small text" rule below applies to many small cells, not to a handful of big headings.
 
 **Dense tables / icons / multiple text blocks → use JSON Layout, not prose.** Prose reliably miswrites dense small text (measured `62.6 GiB` rendered as `32.6/82.6`). With per-element Layout (one `text` item per cell, one `object` item per icon/panel) a spec table reached 3/3 exact. Write the draft in `abs`/`xyxy` with `width`/`height` (the bundled workflow outputs 1936×1088); `run_diagram.py --draft` compiles and renders it. Examples: `assets/layouts/spec_table_layout.json` (30-item spec table, 3/3) and `assets/layouts/multi_table_layout.json` (85 items: three tables + KPIs + row icons + donut, 3/3).
 
@@ -99,6 +102,12 @@ For a data-driven article needing an "illustration + data card" title image, use
 No bottom footer or credit band by default; the image ends with its content.
 Read `references/illustration-style.md` for palette suggestions and illustration method.
 
+## Stylized thumbnails / imitating an existing image
+
+For a video-cover or click-through thumbnail — big gradient headline, brush-stroke banner, gradient pill badges, 1–2 product objects at the top, decorative stars/sparks — use `assets/prompts/stylized_thumbnail.txt`: a **replaceable scaffold** with bracketed slots for background, icons, headline, banner, pills and palette. Verified 6/6 seeds correct on all 4 labels including Chinese.
+
+When imitating a reference image, first describe it spatially in the prompt's order (background → top objects → headline → banner → bottom badges → decorations), quote every visible string verbatim, then sweep 3 seeds and pick on composition. Use `--skip-background` with `check_diagram.py` for patterned/wavy backgrounds. Export covers with `magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg`.
+
 ## Acceptance
 
 Run the lightweight gate first (`check_diagram.py` needs Pillow; install it in the interpreter you use):
@@ -108,7 +117,7 @@ python3 $S/check_diagram.py out/arch_s101.png
 python3 $S/check_diagram.py out/arch_s101.png --ocr-prompt out/prompt.txt
 ```
 
-`--ocr-prompt` uses tesseract to check quoted strings; by default it only WARNs, `--strict` makes missing text a failure. Add `--skip-background` for light-background false positives. Then inspect manually: spelling, arrow direction, element relationships; sweep 3–4 seeds before picking (text accuracy is high; arrow semantics only work in some seeds).
+`--ocr-prompt` uses tesseract to check quoted strings; by default it only WARNs, `--strict` makes missing text a failure. If tesseract is not installed the OCR step is skipped with a WARN and does not fail the gate; install tesseract plus `chi_sim` traineddata to enable Chinese label checks. Add `--skip-background` for light-background false positives. Then inspect manually: spelling, arrow direction, element relationships; sweep 3–4 seeds before picking (text accuracy is high; arrow semantics only work in some seeds).
 
 ## References
 
@@ -134,5 +143,6 @@ Read these as needed:
 - Constraints such as `draw exactly one connector line` add little; trim extra connectors by hand.
 - prompt + seed reproduce composition, not pixels; strict reproduction needs the server address and ComfyUI version.
 - OCR misreads small text; keep it as a warning, not a hard gate.
+- Without tesseract, `--ocr-prompt` prints `OCR SKIPPED` and passes; that is not text verification — inspect manually or install tesseract + `chi_sim` traineddata.
 - Light backgrounds trip the background check; use `--skip-background`. Export covers with `magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg`.
 - **Prose route** empirical limit: about ≤6 panels per image is stable (not a model limit); 7+ panels (e.g. three columns plus a table) lose axis ticks, data points, and stack proportions. **JSON Layout has no such limit**: a 30-item spec table and an 85-item dashboard (3 tables + KPIs + row icons + donut) were 3/3 correct. Layout's real constraints are multiples-of-16 canvas edges, in-bounds boxes, text fitting its box, and slower generation.

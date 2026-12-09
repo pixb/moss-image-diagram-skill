@@ -44,7 +44,7 @@ def edge_outliers(
 
 
 def extract_quoted(text: str) -> list[str]:
-    pattern = re.compile(r'"([^"]+)"|「([^」]+)」|"([^"]+)"')
+    pattern = re.compile(r'“([^”]+)”|「([^」]+)」|"([^"]+)"')
     result = []
     for match in pattern.finditer(text):
         value = next((group for group in match.groups() if group), None)
@@ -117,14 +117,17 @@ def main() -> int:
         try:
             ocr = normalize(run_ocr(path, Path(args.tessdata), args.langs))
         except (OSError, RuntimeError) as error:
-            issues.append(f"OCR unavailable: {error}")
-            ocr = ""
-        missing = [label for label in labels if normalize(label) not in ocr]
-        print(f"[ocr] {len(labels)} labels, {len(labels) - len(missing)} found, {len(missing)} missing")
-        for label in missing:
-            print(f"  {'FAIL' if args.strict else 'WARN'} label not recognised: {label[:60]}")
-        if args.strict and missing:
-            issues.append(f"OCR missing {len(missing)} labels")
+            print(f"[ocr] OCR SKIPPED: {error}; labels not verified")
+            if args.strict:
+                issues.append(f"OCR unavailable in strict mode: {error}")
+            ocr = None
+        if ocr is not None:
+            missing = [label for label in labels if normalize(label) not in ocr]
+            print(f"[ocr] {len(labels)} labels, {len(labels) - len(missing)} found, {len(missing)} missing")
+            for label in missing:
+                print(f"  {'FAIL' if args.strict else 'WARN'} label not recognised: {label[:60]}")
+            if args.strict and missing:
+                issues.append(f"OCR missing {len(missing)} labels")
 
     if issues:
         for issue in issues:

@@ -1,15 +1,15 @@
 ---
 name: moss-image-diagram-skill
 description: >-
-  Generate finished diagrams and infographics with accurate text and controlled layout using MOSS-Image on a local ComfyUI: architecture diagrams, flowcharts, posters, illustrated data cards, UI mockups, comparison charts, and stylized video thumbnails. Also imitates an existing cover image from a written description. Supports English prose captions and JSON Layout (editable abs/xyxy drafts compiled to abs_centralized/yxyx), sweeps seeds, and saves PNG plus prompt/negative/draft. Triggers: diagram, infographic, architecture diagram, flowchart, poster, illustration, thumbnail, cover, imitate image, MOSS-Image prompt, layout prompt, text rendering, 架构图, 信息图, 流程图, 海报, 插画, 封面, 缩略图, 模仿生图, MOSS-Image 提示词, layout 提示词.
+  Generate finished diagrams and infographics with accurate text and controlled layout using MOSS-Image on a local ComfyUI: architecture diagrams, flowcharts, posters, illustrated data cards, UI mockups, comparison charts, and cartoon gradient-outline tech thumbnails with brush-stroke banners and glossy outlined lettering. Also imitates an existing cover image from a written description. Supports English prose captions and JSON Layout (editable abs/xyxy drafts compiled to abs_centralized/yxyx), sweeps seeds, and saves PNG plus prompt/negative/draft. Triggers: diagram, infographic, architecture diagram, flowchart, poster, illustration, thumbnail, cover, cartoon, cartoon cover, tech cover, glossy gradient lettering, brush-stroke banner, flat vector, dark green, dark-green infographic, causal infographic, technical illustration, machine illustration, lab equipment, control panel, robotic arm, MOSS-Image, layout prompt, text rendering, 架构图, 信息图, 流程图, 流程信息图, 海报, 插画, 封面, 缩略图, 卡通, 卡通封面, 科技封面, 渐变描边字, 扁平, 墨绿, 墨绿信息图, 技术插画, 设备插画, 实验室插画, 控制面板, 机械臂, 复刻插画, layout 提示词.
 license: MIT
 author: pix
 activation: /moss-image-diagram-skill
 metadata:
   author: pix
-  version: 0.4.0
+  version: 0.4.3
   created: 2026-11-27
-  last_reviewed: 2026-12-09
+  last_reviewed: 2026-12-10
   review_interval_days: 90
   dependencies:
     - url: http://127.0.0.1:8188
@@ -22,7 +22,7 @@ metadata:
       - 127.0.0.1:8188
 provenance:
   maintainer: pix
-  version: 0.4.0
+  version: 0.4.3
   created: 2026-11-27
   source_references:
     - https://github.com/OpenMOSS/MOSS-Image
@@ -56,6 +56,8 @@ Division of labour: `moss-image-asset-skill` turns PNGs into pixel assets (backg
 When unsure, start with prose; switch to Layout for reflow, text edits, or grid alignment.
 
 **Few text blocks with large display type → prose is reliable too.** A stylized thumbnail with 4 short labels (English headline + Chinese banner + two Latin pills) rendered all 4 labels correctly on 6/6 seeds across two sweeps; glossy gradients, outlines and brush strokes are easier to describe than to pin with Layout. The "dense small text" rule below applies to many small cells, not to a handful of big headings.
+
+**Measured nuance:** prose can render many short uppercase labels correctly (12/12 on a dense dark-green infographic) yet still lose spatial fidelity — an icon became oversized, a ribbon banner moved, an edge element was cropped. The reason to prefer Layout for dense figures is **placement and proportion**, not only text accuracy.
 
 **Dense tables / icons / multiple text blocks → use JSON Layout, not prose.** Prose reliably miswrites dense small text (measured `62.6 GiB` rendered as `32.6/82.6`). With per-element Layout (one `text` item per cell, one `object` item per icon/panel) a spec table reached 3/3 exact. Write the draft in `abs`/`xyxy` with `width`/`height` (the bundled workflow outputs 1936×1088); `run_diagram.py --draft` compiles and renders it. Examples: `assets/layouts/spec_table_layout.json` (30-item spec table, 3/3) and `assets/layouts/multi_table_layout.json` (85 items: three tables + KPIs + row icons + donut, 3/3).
 
@@ -102,11 +104,15 @@ For a data-driven article needing an "illustration + data card" title image, use
 No bottom footer or credit band by default; the image ends with its content.
 Read `references/illustration-style.md` for palette suggestions and illustration method.
 
-## Stylized thumbnails / imitating an existing image
+## Cartoon gradient-outline thumbnails
 
 For a video-cover or click-through thumbnail — big gradient headline, brush-stroke banner, gradient pill badges, 1–2 product objects at the top, decorative stars/sparks — use `assets/prompts/stylized_thumbnail.txt`: a **replaceable scaffold** with bracketed slots for background, icons, headline, banner, pills and palette. Verified 6/6 seeds correct on all 4 labels including Chinese.
 
 When imitating a reference image, first describe it spatially in the prompt's order (background → top objects → headline → banner → bottom badges → decorations), quote every visible string verbatim, then sweep 3 seeds and pick on composition. Use `--skip-background` with `check_diagram.py` for patterned/wavy backgrounds. Export covers with `magick <png> -filter Lanczos -resize 1200x675 -quality 95 cover.jpg`.
+
+## Flat-vector technical illustrations
+
+For machine / lab / control-panel illustrations — central equipment, robotic arms, lab-coated figures, a foreground console with small captions — use `assets/prompts/flat_tech_illustration.txt` and the 38-item example `assets/layouts/lab_equipment_layout.json` (9 text + 29 object items, verified 9/9 labels in 3/3 seeds). Scale the reference boxes into the 1936×1088 workflow canvas, keep one `text` item per label and one `object` item per mechanical part, and sweep 3 seeds. Prose keeps the labels but drifts on proportions; Layout keeps both.
 
 ## Acceptance
 

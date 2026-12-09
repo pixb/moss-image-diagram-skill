@@ -1,0 +1,13 @@
+A finished 16:9 landscape flat-vector technical illustration, seen straight on, crisp hard edges, thin dark outlines, a cool grey-blue and white palette with small red, blue, green and orange accents, no gradients, no photorealism, no 3D rendering, no scenery, no checkerboard, no transparency pattern, no watermark.
+
+The background is a bright laboratory or workshop interior with [BACKGROUND — tall windows, pale walls, faint shelving]. One single dominant machine sits at the center: [CENTER_MACHINE — a metal fabrication printer with a gantry print head depositing a small colorful cube on a build platform], with short dark letters [MACHINE_MARK] printed on its top frame.
+
+Around the machine are [SURROUNDING_RIG — articulated robotic arms, a thin red laser aimed at a small metal part, a circular optical lens held above a glowing blue grid platform, and a second arm reaching down]. Two scientists in white lab coats work on the left and right; the right one faces a monitor showing dark code panels.
+
+The background holds [BACKGROUND_PROPS — a white microscope, flasks with green and blue liquid, cylindrical filter canisters, and cable bundles]. A wide metal workbench spans the foreground with coiled white and black cables and several filament spools.
+
+In the center foreground a light-grey control console has a dark status display reading exactly "[DISPLAY_LINE_1]", "[DISPLAY_LINE_2]" and "[DISPLAY_METRIC]", and five colored square buttons with captions "[BUTTON_1]", "[BUTTON_2]", "[BUTTON_3]", "[BUTTON_4]" and "[BUTTON_5]".
+
+All labels must be written exactly as quoted. No other text, no watermark.
+
+Every [BRACKETED] slot is yours to fill from the reference image. Verified on a 38-item JSON Layout draft (9 text + 29 object items) mapped from 1408x768 to 1936x1088: 9/9 labels correct in 3/3 seeds. For dense scenes like this, prefer JSON Layout over prose so each label and part gets its own bbox; write one `text` item per label and one `object` item per mechanical part. Keep captions appearance-only and put left-to-right relationships in `summary.caption`.

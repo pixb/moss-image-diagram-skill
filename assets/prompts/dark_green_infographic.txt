@@ -1,0 +1,15 @@
+A finished 16:9 landscape flat-vector infographic cover poster, dark-green editorial style, crisp hard edges, thick pale-blue outlines, orange and purple accents, no gradients, no 3D rendering, no perspective, no scenery, no watermark.
+
+One single solid dark-green #427B58 field fills the entire canvas corner to corner, no checkerboard, no transparency pattern.
+
+At the top center, the exact title "[TITLE]" in large bold white sans-serif lettering. Directly below it, the exact subtitle "[SUBTITLE]" in smaller white sans-serif lettering.
+
+The middle and lower part is a compact left-to-right causal flow made of simple flat-vector shapes with thin pale-blue connector arrows. On the left, [LEFT_OBJECTS]. A short red lightning bolt connects them to a large central circular gear ring in orange and purple with interlocking blue and yellow gears inside and four small square tabs around its edge.
+
+To the right of the ring, a tall vertical transparent tube filled with colorful small circles, triangles and squares, with a small white picture-frame icon floating beside it. Further right, a large silver gear with a yellow glowing center and a white cloud with a golden crown above it, followed by a small blue checkmark flag and a yellow ribbon banner. At the lower right, a heavy metal chain with a yellow padlock.
+
+A small white speech-bubble icon containing a glowing yellow lightbulb floats above the pipeline, and a small pale-blue four-point sparkle sits in the bottom-right corner.
+
+All labels must be written exactly as quoted. No other text, no watermark.
+
+Default dark-green flat-vector causal infographic style. Fill every [SLOT] from the article; the 11445 cover used this scaffold with a CPU/GPU laptop pipeline and verified 13/13 labels correct with seed 952. JSON Layout with per-item bboxes is recommended when the figure is dense. No task names or tool names in trigger words — use style words such as flat vector, dark green, 墨绿, 墨绿信息图.

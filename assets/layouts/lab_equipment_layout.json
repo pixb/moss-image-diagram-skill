@@ -1,0 +1,418 @@
+{
+  "width": 1936,
+  "height": 1088,
+  "bbox_coord_space": "abs",
+  "bbox_format": "xyxy",
+  "summary": {
+    "meta": [
+      "flat-vector illustration",
+      "laboratory",
+      "technical equipment"
+    ],
+    "canvas": "single",
+    "palette": [
+      "#E8EDF2",
+      "#B8C6D4",
+      "#5A6A7A",
+      "#2E3A47",
+      "#FFFFFF",
+      "#D94F4F",
+      "#3E8FD0",
+      "#3FA66B",
+      "#E69A3C",
+      "#98D9E8"
+    ],
+    "caption": "A clean flat-vector technical illustration of a modern multi-material fabrication laboratory, seen straight on, crisp hard edges, thin dark outlines, a cool grey-blue and white palette with small red, blue, green and orange accents, no gradients, no photorealism, no 3D rendering, no scenery, no checkerboard, no transparency pattern, no watermark. A large metal fabrication machine stands at the center with a gantry print head depositing a small colorful cube on a build platform, the letters 'TR' printed at its top. Multiple articulated robotic arms surround it: a left arm fires a thin red laser at a small metal component, a right arm holds a circular optical lens above a glowing blue grid platform, and another arm reaches down from the right. Two scientists in white lab coats work on the left and right; the right one faces a monitor showing dark code panels. The background contains a white microscope, flasks with green and blue liquid, filter canisters and tall windows. A wide metal workbench spans the foreground with coiled white and black cables and several filament spools. In the center foreground a large light-grey control console has a dark status display reading exactly 'OMNI-TASKER V7 - MULTI-MATERIAL FAB', 'System State: Active' and '98.7%', and five colored square buttons with captions 'MULTI-FABRICATION', 'PRECISION ETCH', 'QUANTUM ANALYSIS', 'SYSTEMS INSPECT & QA' and 'SETUP & UTILS'. All labels must be written exactly as quoted and no other text appears."
+  },
+  "items": [
+    {
+      "label": "object",
+      "caption": "A tall central industrial fabrication machine with a dark metal frame, a print head on a gantry and a small colorful cube on the build plate.",
+      "bbox": [
+        688,
+        64,
+        1162,
+        694
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small bold dark uppercase letters printed at the top center of the machine.",
+      "bbox": [
+        914,
+        113,
+        1011,
+        170
+      ],
+      "text": "TR"
+    },
+    {
+      "label": "object",
+      "caption": "The machine print head hovering above a small stack of colored blocks on a square build platform.",
+      "bbox": [
+        852,
+        425,
+        1045,
+        609
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A long robotic arm on the left with a grey body and a thin red laser beam firing from its tip.",
+      "bbox": [
+        248,
+        142,
+        715,
+        567
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A small metallic component being worked on beneath the red laser beam.",
+      "bbox": [
+        412,
+        496,
+        646,
+        666
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A robotic arm on the right holding a large circular optical lens, with blue cables along its joints.",
+      "bbox": [
+        1128,
+        198,
+        1554,
+        595
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A robotic arm in the lower right angled down toward the workbench.",
+      "bbox": [
+        1430,
+        241,
+        1746,
+        638
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A flat blue illuminated grid platform beneath the right robotic arm.",
+      "bbox": [
+        1238,
+        538,
+        1485,
+        638
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A scientist in a white lab coat with brown hair, seen from behind on the left, facing the machinery.",
+      "bbox": [
+        275,
+        128,
+        495,
+        468
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A scientist with a beard and glasses in a white lab coat standing on the right, facing a monitor.",
+      "bbox": [
+        1554,
+        85,
+        1788,
+        567
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A computer monitor on the right bench showing dark code panels.",
+      "bbox": [
+        1691,
+        255,
+        1936,
+        496
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A white laboratory microscope on the left bench.",
+      "bbox": [
+        55,
+        255,
+        358,
+        567
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A small tabletop robot on the left bench with a round lens.",
+      "bbox": [
+        138,
+        496,
+        302,
+        680
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "Two transparent Erlenmeyer flasks with green liquid on the right side.",
+      "bbox": [
+        1128,
+        212,
+        1306,
+        538
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A transparent flask with blue liquid on the left bench.",
+      "bbox": [
+        275,
+        283,
+        358,
+        453
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "Two tall cylindrical filter canisters standing against the back wall on the left.",
+      "bbox": [
+        110,
+        142,
+        248,
+        354
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A wide metal workbench spanning the lower half of the canvas with a grey tabletop and dark legs.",
+      "bbox": [
+        55,
+        737,
+        1884,
+        1088
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A coiled white cable lying on the left side of the bench.",
+      "bbox": [
+        138,
+        808,
+        412,
+        921
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A coiled black cable lying on the right side of the bench.",
+      "bbox": [
+        1540,
+        808,
+        1801,
+        921
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A spool of blue filament below the left edge of the bench.",
+      "bbox": [
+        481,
+        992,
+        646,
+        1088
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A spool of white filament below the center-left of the bench.",
+      "bbox": [
+        302,
+        992,
+        468,
+        1088
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A spool of dark filament below the center-right of the bench.",
+      "bbox": [
+        1141,
+        963,
+        1279,
+        1088
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A small spool of red filament on the bench near the laser arm.",
+      "bbox": [
+        316,
+        666,
+        454,
+        779
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A large light-grey control console in the center foreground with a dark display screen at the top and five colored square buttons below.",
+      "bbox": [
+        591,
+        666,
+        1375,
+        1006
+      ]
+    },
+    {
+      "label": "object",
+      "caption": "A dark rectangular status display screen at the top of the control console.",
+      "bbox": [
+        756,
+        680,
+        1169,
+        786
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small light-grey uppercase lettering on the first line of the status display.",
+      "bbox": [
+        777,
+        690,
+        1162,
+        722
+      ],
+      "text": "OMNI-TASKER V7 - MULTI-MATERIAL FAB"
+    },
+    {
+      "label": "text",
+      "caption": "Small light-grey lettering on the second line of the status display.",
+      "bbox": [
+        777,
+        725,
+        962,
+        754
+      ],
+      "text": "System State: Active"
+    },
+    {
+      "label": "text",
+      "caption": "Large cyan numeric throughput value on the right of the status display.",
+      "bbox": [
+        1004,
+        720,
+        1162,
+        765
+      ],
+      "text": "98.7%"
+    },
+    {
+      "label": "object",
+      "caption": "A red square button with a white gear and chip icon.",
+      "bbox": [
+        626,
+        793,
+        742,
+        907
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small dark uppercase sans-serif caption under the red button.",
+      "bbox": [
+        605,
+        914,
+        763,
+        938
+      ],
+      "text": "MULTI-FABRICATION"
+    },
+    {
+      "label": "object",
+      "caption": "A blue square button with a white precision-grid icon.",
+      "bbox": [
+        770,
+        793,
+        887,
+        907
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small dark uppercase sans-serif caption under the blue button.",
+      "bbox": [
+        763,
+        914,
+        894,
+        938
+      ],
+      "text": "PRECISION ETCH"
+    },
+    {
+      "label": "object",
+      "caption": "A green square button with a white molecule and flask icon.",
+      "bbox": [
+        914,
+        793,
+        1031,
+        907
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small dark uppercase sans-serif caption under the green button.",
+      "bbox": [
+        901,
+        914,
+        1045,
+        938
+      ],
+      "text": "QUANTUM ANALYSIS"
+    },
+    {
+      "label": "object",
+      "caption": "An orange square button with a white eye and checkmark icon.",
+      "bbox": [
+        1059,
+        793,
+        1176,
+        907
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small dark uppercase sans-serif caption under the orange button.",
+      "bbox": [
+        1045,
+        914,
+        1189,
+        938
+      ],
+      "text": "SYSTEMS INSPECT & QA"
+    },
+    {
+      "label": "object",
+      "caption": "A dark square button with a white power symbol and an X symbol.",
+      "bbox": [
+        1203,
+        793,
+        1320,
+        907
+      ]
+    },
+    {
+      "label": "text",
+      "caption": "Small dark uppercase sans-serif caption under the dark button.",
+      "bbox": [
+        1196,
+        914,
+        1327,
+        938
+      ],
+      "text": "SETUP & UTILS"
+    }
+  ]
+}
